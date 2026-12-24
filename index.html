@@ -1,0 +1,2366 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FY 27 - Revenue Runway and Commits</title>
+<style>
+:root{color-scheme:dark;--bg:#101418;--panel:#171c21;--border:#333b43;--soft:#a3b1bc;--blue:#80c6ff;--ink:#edf2f5;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:13px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;height:100dvh;display:flex;flex-direction:column}
+header,.tools,.title,.numbers,.label{display:flex;align-items:center}header{background:#1a2026;border-bottom:1px solid #414950;min-height:74px;padding:0 22px;gap:14px}h1,h2{margin:0;font-weight:550}h1{font-size:20px;letter-spacing:-.5px}header svg{color:var(--blue)}.numbers{margin-left:auto;gap:26px}.numbers div{border-left:1px solid #3b444c;padding-left:24px}.numbers b{font:500 21px var(--mono);letter-spacing:-.6px}.numbers div:last-child b{color:var(--blue)}
+small,legend,.label,dt{display:block;color:var(--soft);font:11px/1.6 var(--mono);letter-spacing:.75px;text-transform:uppercase}
+main{flex:1;min-height:0;display:grid;grid-template-columns:203px minmax(0,1fr)}aside{background:var(--panel);border-right:1px solid var(--border);overflow:auto}
+.title{height:48px;justify-content:space-between;border-bottom:1px solid var(--border);padding:0 14px}button,input{font:inherit;color:inherit}button{background:transparent;cursor:pointer;border:0;padding:5px 8px;border-radius:3px}button:hover,label:hover{background:#2a343e}button:focus-visible,tr:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}button{color:var(--blue)}fieldset{margin:0;border:0;padding:10px 10px 13px;border-bottom:1px solid var(--border)}legend{float:left;width:100%;padding:3px 6px 6px}label{clear:both;display:flex;align-items:center;padding:5px 6px;gap:9px;color:#dbe3e9;cursor:pointer}input[type=checkbox]{margin:0;accent-color:var(--blue)}
+section{display:flex;flex-direction:column;min-width:0;min-height:0}.tools{padding:8px 14px;gap:10px;border-bottom:1px solid var(--border);height:48px;background:#151a1f}.tools input{background:#0e1317;border:1px solid #3a4650;border-radius:3px;padding:6px 10px;width:min(360px,60%)}.tools button:last-child{margin-left:auto}.scroll{overflow:auto;flex:1;scrollbar-color:#46535e #161c21}
+table{width:100%;border-spacing:0;white-space:nowrap;text-align:left;font-size:13px}th{position:sticky;top:0;background:#212831;z-index:2;border-right:1px solid var(--border);font-weight:500}th button{display:block;width:100%;text-align:left;color:#c9d3dc;padding:8px 10px;font-size:12px}td{height:36px;padding:0 11px;border-bottom:1px solid #262d33;color:#c8d3dc}td:first-child,th:first-child{position:sticky;left:0;z-index:1;border-right:1px solid var(--border);max-width:clamp(220px,23vw,355px);overflow:hidden;text-overflow:ellipsis;color:#f1f5f8}th:first-child{z-index:3}td:first-child{background:#13181d;font-weight:500}tbody tr{cursor:pointer}tbody tr:nth-child(even){background:#14191e}tbody tr:hover td{background:#202c35}tr[aria-selected=true] td{background:#1b374c;color:white}tr[aria-selected=true] td:first-child{box-shadow:inset 3px 0 var(--blue)}.num{text-align:right;font:13px var(--mono)}.amount{position:relative;min-width:158px;color:#e6f5ff}.amount:before{content:"";position:absolute;inset:5px auto 5px 4px;width:calc((100% - 8px)*var(--fraction));background:#4aacec30;border-right:1px solid #5296bf}.amount span{position:relative}#empty{padding:30px;text-align:center;color:var(--soft)}
+article{border-top:1px solid #47535f;background:#191f25;height:clamp(210px,31vh,350px);overflow:auto}article.big{height:68%}article .title{position:sticky;top:0;background:#1e262e;gap:10px;min-height:43px;height:auto;padding:7px 16px}h2{font-size:15px;flex:1}article button{white-space:nowrap}.detail{display:grid;grid-template-columns:minmax(320px,38%) 1fr}dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0;padding:15px 18px;border-right:1px solid var(--border)}dd{margin:2px 0 0;overflow-wrap:anywhere}dt{font-size:10px}.update{padding:14px 20px}.update p{white-space:pre-wrap;font-size:14px;line-height:1.6;margin:6px 0;color:#e1e8ed}#toggle,#hide{display:none}[hidden]{display:none!important}
+@media(max-width:850px){header{padding:10px 13px;flex-wrap:wrap;gap:8px}h1{font-size:17px}.numbers{width:100%;gap:22px;margin:0}.numbers div{padding:0;border:0}.numbers b{font-size:17px}main{display:flex;position:relative}section{width:100%}aside{display:none;position:absolute;inset:0 auto 0 0;width:230px;z-index:9;box-shadow:12px 0 40px #0008}aside.open,#toggle,#hide{display:block}.tools{gap:3px;padding:7px}.tools input{min-width:0;flex:1}.detail{display:flex;flex-direction:column-reverse}article{height:35%}article.big{height:82%}td:first-child,th:first-child{max-width:39vw}.numbers small{font-size:10px}h2{font-size:13px}}
+
+#pick{background:#265478;color:#eef8ff;border:1px solid #48799c;padding:7px 13px;white-space:nowrap}#pick:hover{background:#346f99}
+#bar,#modes{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);background:#181f26;padding:4px 12px;flex-shrink:0;overflow:auto;white-space:nowrap}#stamp{overflow:hidden;text-overflow:ellipsis;flex:1;font:12px var(--mono);color:#acbdca}
+#modes button{font-size:12px;color:#bcd0e1;border:1px solid transparent}#modes button[aria-pressed=true]{background:#1d3c54;border-color:#356689;color:white}
+.diff{display:inline-block;font:12px var(--mono);margin-left:10px;color:#9eb2c2}.up{color:#67d9bd}.down{color:#ffb180}.amount .diff{position:relative;min-width:86px}.amount:has(.diff){min-width:218px}
+#history{border-bottom:1px solid var(--border);padding:10px 18px;background:#132634;white-space:pre-wrap;overflow-wrap:anywhere}#history strong{color:#b6d8ef}#history div{margin:5px 0}#history p{margin:6px 0}
+dialog{width:min(530px,95vw);background:#19222b;color:var(--ink);border:1px solid #4a6476;padding:22px}dialog::backdrop{background:#03090fc2}dialog h2{font-size:18px}#issues{overflow:auto;max-height:56vh;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}#apply{background:#266094;color:white;padding:8px 16px;float:right}
+@media(max-width:950px){.numbers{gap:10px}.numbers div{padding-left:6px}.numbers b{font-size:15px}.numbers .diff{display:block;margin:3px 0 0}#pick{margin-left:auto}header{gap:6px}#stamp{font-size:11px}#bar{padding:3px 6px}}
+#launch{border:1px solid #417194;color:#b9deff;background:#1b3549}
+#sim{padding:0;width:min(1320px,97vw);height:min(895px,94dvh);max-height:96dvh;background:#12181e;color:#e5edf4;overflow:hidden}
+.sx,.sfilter,.pick,#mix{display:flex;align-items:center;gap:10px}.sx{padding:0 16px;height:54px;border-bottom:1px solid #3c4852;background:#202933}.sx #undo{margin-left:auto}
+.split{display:grid;grid-template-columns:52% 48%;height:calc(100% - 54px)}.outlook,.picks{padding:18px;overflow:auto;min-width:0}.outlook{border-right:1px solid #384653;background:#171e25}.picks{display:flex;flex-direction:column}
+#sim p,#hint,#mix{font-size:12px;color:#b5c4d0;margin:9px 0;line-height:1.5}
+.inputs{display:flex;gap:12px;margin:8px 0}.inputs label{display:grid;flex:1;min-width:0;padding:0;gap:4px}.inputs label:hover{background:transparent}
+#sim input:not([type=checkbox]){background:#0d141b;border:1px solid #414f5b;padding:9px;width:100%;min-width:0;border-radius:3px}.assume{padding:6px 0;font-size:12px;margin-bottom:12px}
+.metrics{overflow:auto}.metric{min-width:445px;display:grid;grid-template-columns:30% 24% 24% 22%;align-items:center;border-bottom:1px solid #33414d;min-height:43px}.metric:first-child{background:#253440;color:#b8cada;min-height:32px}.metric span{padding:5px;text-align:right;font:12px var(--mono);overflow-wrap:anywhere}.metric span:first-child{text-align:left;font:13px/1.3 inherit;font-family:inherit}.metric span:nth-child(3){color:#a2d8ff;font-weight:600;background:#25456544}.metric:first-child span{font:11px var(--mono);text-transform:uppercase}
+#strip{display:flex;height:9px;margin-top:18px;overflow:hidden;border-radius:2px}#strip i:first-child{background:#68baf1}#strip i:nth-child(2){background:#f28182}#strip i:last-child{background:#edb665}
+#mix{justify-content:space-between;flex-wrap:wrap}#mix span:first-child{color:#87ccff}#mix span:nth-child(2),.pick[data-state=Lost] select{color:#ff9b9b}#mix span:last-child,.pick[data-state=Deferred] select{color:#f2c480}
+#sim details{margin-top:14px;border-top:1px solid var(--border);padding-top:12px}#sim summary{cursor:pointer;color:var(--blue)}.sfilter button{white-space:nowrap}.sfilter button[aria-pressed=true]{background:#294b65}
+#deals{overflow:auto;flex:1}.pick{border-bottom:1px solid #2d3842;padding:12px 5px;min-height:60px}.pick>div{min-width:0;flex:1;overflow-wrap:anywhere}.pick small{font:12px/1.5 inherit;font-family:inherit;letter-spacing:0;text-transform:none;margin-top:4px}.pick b{font:12px var(--mono);text-align:right}.pick select{background:#1b2530;color:#ccc;border:1px solid #435260;padding:6px;border-radius:3px;font:inherit}.pick[data-state=Lost]{background:#542f362f}.pick[data-state=Deferred]{background:#5c482925}
+@media(max-width:1030px){.split{display:block;overflow:auto}.outlook,.picks{padding:12px}.picks{height:62vh}.sx small{display:none}.sx{gap:2px;padding:0 6px}.sx h2{font-size:15px}.sx button{font-size:12px}.pick{gap:5px}.pick select{width:92px}.metric{min-width:0;grid-template-columns:28% 25% 25% 22%}.metric span,.metric:first-child span{font-size:clamp(9px,2.5vw,12px);padding:3px 1px}.pick b{font-size:11px}}
+@media(max-width:600px){#guide{max-width:110px;white-space:normal;font-size:11px}#stamp{display:none}#bar{justify-content:space-between}.picks{height:70dvh}.outlook{border-right:none}.split{padding-bottom:12px}}
+
+#adjusted{display:flex;align-items:center;gap:22px;padding:9px 22px;background:#15242f;border-bottom:1px solid #375064;flex-wrap:wrap}#adjusted b{font:16px var(--mono);color:#a4dcff}#adjusted>div{padding-left:18px;border-left:1px solid #3a5262}#rates{margin-left:auto;border:1px solid #42617c}#rateInputs label{display:grid;grid-template-columns:1fr 88px 16px}#rateInputs input{width:100%;padding:6px;background:#101820;border:1px solid #557086}#rateError{color:#ffa676}#saveRates{background:#276497;color:white;float:right}#rateDialog{overflow:auto}#rateDialog p{color:#c4d1de}
+@media(max-width:1120px){header{flex-wrap:wrap;height:auto;padding:10px;gap:8px}h1{font-size:16px}#adjusted{gap:9px;padding:6px 10px}#adjusted>div{padding-left:6px}#adjusted b{font-size:13px}}
+@media(max-width:800px){body{height:auto;min-height:100dvh}main{height:76dvh;flex:none}#adjusted>small{width:100%}#adjusted small{font-size:9px}#rates{margin:0}#adjusted>div{border:0;padding:0}}
+</style></head>
+<body><header><svg width="29" height="29" viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 4h24v22H3zM3 11h24M11 11v15M3 18h24"/><path fill="currentColor" d="M4 5h22v5H4z"/></svg><h1>FY 27 - Revenue Runway and Commits</h1><input hidden id="upload" type="file" accept=".xlsx"><button id="pick">Upload Excel</button><div class="numbers"><div><small>Workbook total</small><b id="sum">40,449,000</b></div></div></header>
+<div id="adjusted"><small>Probability-adjusted value</small><div><small>Salesperson confidence</small><b id="confidence"></b></div><div><small id="stageName">HubSpot stage</small><b id="stageAmount"></b></div><button id="rates">Stage rates &amp; method</button></div>
+<dialog id="rateDialog"><h2>Probability-adjusted value</h2>
+<p>Each total sums proposal value × probability across the full current workbook. Salesperson confidence uses the individual percentage in each row. The stage calculation applies one rate per HubSpot stage.</p>
+<p>The default rates are estimates from Sales Pipeline FY26-27.xlsx, 21 December 2026. Each is the most frequent nonblank Probability (Hubspot) for that stage, including zero values. The workbook contains exceptions. These rates have not been verified against the live HubSpot settings.</p>
+<div id="rateInputs"></div><p>Changes apply to both uploads for comparison and to the what-if view. Rates are saved in this browser when available. New stages require a rate.</p><p id="rateError" role="alert"></p><button id="dismissRates">Cancel</button><button id="defaults">Restore estimates</button><button id="saveRates">Apply rates</button></dialog>
+<div id="missing" role="status" hidden style="padding:7px 18px;color:#f3c789;background:#322a20;max-height:66px;overflow:auto;flex-shrink:0"></div><div id="bar"><span id="stamp"></span><button id="launch">What-if simulation</button><button id="guide">Upload &amp; comparison help</button></div>
+<dialog id="sim" aria-labelledby="simtitle">
+<div class="sx"><h2 id="simtitle">What-if simulation</h2><small>31 MAR 2027</small><button id="undo">Reset outcomes</button><button id="done">Close ×</button></div>
+<div class="split">
+<div class="outlook">
+<small>Target inputs · ₹</small>
+<div class="inputs"><label>FY27 target<input id="goal" inputmode="decimal" placeholder="Enter target"></label><label>Already secured<input id="secured" inputmode="decimal" value="0"></label></div>
+
+<div id="hint"></div>
+<label class="assume"><input type="checkbox" id="independent">Model target likelihood using salesperson confidence and independent wins</label>
+<div class="metrics" id="metrics" aria-live="polite"></div>
+<p id="method"></p>
+<div id="strip"><i></i><i></i><i></i></div>
+<div id="mix"></div>
+<details><summary>How the simulation works</summary>
+<p>Original includes every opportunity in the current workbook, regardless of dashboard filters. Lost removes the opportunity entirely. Deferred moves the decision beyond 31 March 2027. Both contribute zero to FY27. No future revenue is assumed.</p>
+<p>The salesperson-adjusted value is the expected revenue used for the target gap and likelihood. The stage-adjusted value uses the rates under Stage rates &amp; method. Expected revenue equals the sum of retained proposal values multiplied by their individual conversion probabilities. This uses each probability as the chance of winning the full proposal by year-end. It does not model invoicing or revenue recognition.</p>
+<p>Enter secured revenue only if it sits outside this pipeline. Coverage divides gross pipeline by target less secured revenue. Expected surplus or shortfall equals secured revenue plus expected revenue minus target.</p>
+<p>Target likelihood uses independent full-value wins. Common delays or other links between deals are not captured. Changes use unrounded ratios. Likelihood changes are in percentage points (pp).</p>
+<p>Selections last until you reset them, reload the page or apply another upload. The workbook and upload history stay unchanged.</p></details>
+</div>
+<div class="picks"><div class="sfilter"><input type="search" id="finddeal" placeholder="Find company, product or salesperson" aria-label="Search opportunities"><button id="only">Selected only</button></div>
+<p>Lost removes the deal. Deferred moves it beyond 31 March 2027.</p>
+<div id="deals"></div></div>
+</div></dialog>
+<dialog id="panel"><h2 id="msg"></h2><p id="issues"></p><button id="cancel">Close</button><button id="apply">Apply upload</button></dialog><main><aside id="side"><div class="title"><span class="label">Filters</span><button id="clear">Reset</button><button id="hide" aria-label="Close filters">×</button></div><div id="facets"></div></aside>
+<section><div id="modes" hidden></div><div class="tools"><button id="toggle">Filters</button><input id="query" type="search" placeholder="Search all fields" aria-label="Search all fields"><button id="order">Original order</button></div>
+<div class="scroll" id="grid"><table><thead><tr id="head"></tr></thead><tbody id="body"></tbody></table><div id="empty" hidden>No matches</div></div>
+<article id="record"><div class="title"><h2 id="company"></h2><button id="expand">Expand</button><button id="close" aria-label="Close record">×</button></div><div id="history" hidden></div><div class="detail"><dl id="fields"></dl><div class="update"><small>Update</small><p id="update"></p></div></div></article>
+</section></main>
+<script id="source" type="application/json">[["Company Name", "Sub-Industry", "Sales Person", "Commit (Y/N)", "Product", "Stage (As per Hubspot)", "Proposal Date (dd-mm-yyyy)", "Deal Age (days)", "Proposal Value (in current financial year)", "Conversion Probability (Indicated by sales person)", "Expected Closure (Month)", "Update"], ["Allcargo Logistics Ltd - India", "Logistics", "Nikhil", "Y", "Komrisk", "Proposal Sent", "5/27/26", "151", "2,500,000", "0.9", "Jan", "The meeting with Swati was positive and helped establish a clearer path towards progressing the Komrisk opportunity. Key discussion points and next steps:\n• Potential closure in January 2027: Based on the discussion, the opportunity could move towards closure in January 2027.\n• Business-led requirement accelerating the discussion: The requirement for a Compliance Management System (CMS) has gained momentum following interest from the business side. The Chief Business Officer (CBO) of Gati, who was instrumental in bringing Lawrbit into the discussion, has highlighted the need for a CMS, which has accelerated the conversation internally.\n• Positive engagement from the CS: Swati appreciated our continued efforts and encouraged us to stay engaged. She noted that Allcargo is a promoter-driven organisation and that adopting a new system involves cultural change, which is why the decision-making process is taking time.\n• Case study and cost-benefit analysis: She has requested a case study presentation showcasing our existing clients and their use cases, along with a cost-benefit analysis, to help her present a stronger business case to management and demonstrate the value of implementing Komrisk.\n• Komtrol Plus: Siddharth Sir also spoke about Komtrol Plus and shared relevant use cases and client references. Swati acknowledged that Komtrol Plus could be genuinely useful for Allcargo, but said that securing management buy-in would require considerable internal convincing. The immediate focus should therefore remain on progressing the Komrisk opportunity.\n• Senior management connect: Swati will facilitate a meeting with the CFO, the MD or Mr. Adarsh Hegde, depending on who is best placed to influence and drive the final decision.\nIn my assessment, the CBO who originally introduced Lawrbit is likely to be a key stakeholder in driving this opportunity forward. Along with Swati, he could play an important role in building internal consensus and convincing management.\nThe business requirement appears to be driven by the need for better visibility and control over warehousing operations, which currently face challenges. Management is looking for improved visibility, and this operational need could provide a strong business justification for implementing a CMS."], ["Cyient Limited", "Manufacturing", "Koushik", "Y", "Komrisk", "Proposal Sent", "11/27/26", "19", "5,000,000", "0.9", "Mar", "Proposal sent, discussion going on"], ["CESC (RPSG Group) - 6 Entities", "Power & Utilities", "Chittabrato", "Y", "Komtrol+", "Proposal Sent", "9/18/26", "69", "500,000", "0.9", "Mar", "Discussion going on with IC"], ["HDB financial Services Limited (listed) – subsidiary of HDFC Bank", "NBFC", "Chittabrato", "Y", "Komrisk", "LoE Negotiation", "2/17/26", "222", "3,750,000", "0.9", "Dec", "HDBFS agreement discussion will happen today, post which it will move to closure."], ["Aditya Birla Renewables", "Renewable Energy", "Soham", "Y", "Komrisk", "Proposal Sent", "11/23/26", "23", "2,692,000", "0.9", "Feb", "Pricing framework discussion happened on Friday, they will share an update on 24th of December. Discussion to resume 2nd week of Jan"], ["Godrej Agrovet Limited", "FMCG", "Dipesh", "Y", "Komrisk", "LoE Negotiation", "9/7/26", "78", "2,000,000", "0.9", "Jan", "LoE has been shared"], ["Aditya Birla Group", "Conglomerate", "Soham", "Y", "Komrisk", "Proposal Sent", "7/29/26", "106", "2,000,000", "0.9", "Mar", "Pricing framework discussion happened on Friday, they will share an update on 24th of December. Discussion to resume 2nd week of Jan"], ["Chalet Hotels Limited", "Hospitality", "Nikhil", "Y", "Komtrol+", "Proposal Sent", "12/1/26", "17", "1,500,000", "0.9", "Mar", "She said she is busy this week. She said once the CFO is free, she will get back"], ["Grasims", "Conglomerate", "Soham", "Y", "Komtrakt", "LoE Sent", "", "", "1,500,000", "0.9", "Jan", "LoE discussion done, IT discussion is pending"], ["Carlsberg", "Alco-Bev", "Dipesh", "Y", "Komrisk", "Proposal Sent", "12/11/26", "9", "1,400,000", "0.9", "Jan", "IT team approval pending"], ["HEG Advanced Materials Ltd (Bhilwara)", "Renewal, Electron Storage, Battery", "Dipesh", "Y", "Komrisk", "Proposal Sent", "9/10/26", "75", "1,200,000", "0.9", "Feb", "Revised commercials sent"], ["Skechers South Asia Pvt. Ltd.", "Retail", "Koushik", "Y", "Komrisk", "LoE Negotiation", "9/28/26", "63", "1,200,000", "0.9", "Jan", "LoE sent"], ["Rubicon Research Limited (listed) & 4 other entities", "Pharmaceuticals", "Chittabrato", "Y", "Komrisk", "Proposal Sent", "12/13/26", "8", "1,100,000", "0.9", "Jan", "Rubicon wants a milestone based payment. "], ["ProConnect Supply Chain Solutions Limited", "Logistics", "Abhyudith", "Y", "Komrisk", "LoE Negotiation", "7/8/26", "121", "1,080,000", "0.9", "Jan", "SS dropped Abhishek text. Abhyudith to reach out on 9th Dec. SS is also following up with them."], ["Phonepe Limited (MCX)", "", "Koushik", "Y", "Komrisk (Additional Business)", "Proposal Sent", "12/22/26", "2", "1,000,000", "0.9", "Jan", "Proposal shared"], ["Grasims (China)", "Conglomerate", "Soham", "Y", "Komrisk", "Proposal Sent", "12/18/26", "4", "1,000,000", "0.9", "Jan"], ["Ceeta Industries", "FMCG", "Abhyudith", "Y", "Komrisk", "Proposal Sent", "12/1/26", "17", "900,000", "0.9", "Feb", "Proposal shaed, they will connect on 14th Dec"], ["Usha Martin Limited", "Metals & Mining", "Samriddha", "Y", "Komrisk", "Proposal Sent", "5/20/26", "156", "875,000", "0.9", "Jan", "They told that they are only looking at komrisk, check the CFO of berger for reference and if this closes, this will close by Jan27"], ["Venwind Refex", "Renewable Energy", "Koushik", "Y", "Komrisk", "LoE Sent", "9/1/26", "82", "850,000", "0.9", "Jan", "LoE sent"], ["Corona Remedies", "Pharmaceuticals", "Dipesh", "Y", "Komrisk", "LoE Sent", "10/27/26", "42", "725,000", "0.9", "Jan", "Revised Negotiated Proposal Shared. Demo to be done with Head legal on 23rd Dec"], ["Cloudneo Highways Private Limited", "Infrastructure & Construction", "Soham", "Y", "Komrisk", "Proposal Sent", "5/22/26", "154", "700,000", "0.9", "Feb", "Internal approval received. Thy have asked process for migration once they leave Komrisk."], ["Ddev Plastiks", "Manufacturing", "Samriddha", "Y", "Komrisk", "Proposal Sent", "12/2/26", "16", "650,000", "0.9", "Jan", "Aditya and me had a detailed meeting with the Company Secretary, CTO and AGM – Finance, covering commercials, deployment and implementation timelines. They expressed interest in opting for the fully loaded version of Komrisk, with the possibility of onboarding other group companies at a later stage. We discussed flexibility in adding entities and user licences, different user roles and access rights, and lock-in periods. As they currently manage compliances largely through manual processes, they are looking to transition to a compliance management platform. While no specific budget has been allocated, they requested our best possible commercial offer so that the proposal can be presented to the Board. The commercial discussions will primarily be handled by Puja (AGM – Finance) and Tanvi (Company Secretary), with no separate procurement process involved.\n \nRegarding deployment, they are targeting commercial closure by December-end or, at the latest, the first week of January 2027, with complete implementation by March-end or early April. They are agreeable to deployment on Lexplosion's AWS infrastructure but also wanted to explore deployment on their own servers, for which we explained the limitations arising from Komrisk's AWS dependencies. They had shared a detailed questionnaire covering deployment, compliance and IT requirements, several of which were clarified during the meeting. They would like us to complete and return the questionnaire, following which a separate IT discussion with their CTO may be arranged. We also discussed the planned integrations with external portals for automated extraction of GST and other filing-related information, which are expected to commence around February–March 2027."], ["SRG Narrow Fab Ltd", "Manufacturing", "Nikhil", "Y", "Komrisk", "Proposal Sent", "10/26/26", "43", "605,000", "0.9", "Jan", "They have filed DRHP, they got many queries from the stock exchange. They are getting listed which is why wants to get Komrisk. Positive movement"], ["Maruti Ispat and Pipes", "Manufacturing", "Abhyudith", "Y", "Komrisk", "Proposal Sent", "12/2/26", "16", "600,000", "0.9", "Jan", "They like the tool. Proposal shared. CFO discussion is pending. Told Aditya to connect next week."], ["HDFC Bank", "Banking", "Dipesh", "Y", "Komtrol", "LoE Sent", "7/25/26", "108", "600,000", "0.9", "Jan", "Revised IT Infra Document has been shared."], ["Hindustan Syringes and Medical Devices Limited", "Medical Devices", "Dipesh", "Y", "Komrisk", "LoE Sent", "9/9/26", "76", "600,000", "0.9", "Dec", "Commercial Closed and LOE Shared"], ["Unified Data-Tech Solutions Ltd", "IT & ITeS", "Nikhil", "Y", "Komrisk", "Proposal Sent", "10/26/26", "43", "577,000", "0.9", "Feb", "They are checking one more solution, demo is today, will check with her tomorrow for update."], ["Godrej Ventures", "Real Estate", "Dipesh", "Y", "Komrisk", "LoE Negotiation", "11/12/26", "30", "500,000", "0.9", "Jan", "LoE has been shared"], ["TVS Srichakra Limited", "Automotive", "Koushik", "Y", "Komrisk", "LoE Negotiation", "5/13/26", "161", "495,000", "0.9", "Feb", "LoE closed, approval pending with the management"], ["Intersnack Cashew India", "Food Processing / Cashew Manufacturing", "Samriddha", "Y", "Komrisk", "LoE Negotiation", "12/7/26", "13", "450,000", "0.9", "Dec", "Proposal shared on 7 December 2026. Client raised concerns regarding the commercials and indicated willingness to proceed with the Base Model, including Kompare and Licensing Management, at ₹3–3.5 lakh one-time implementation and ₹2.25 lakh annual subscription from Year 2. Client expects to seek management approval and target closure by 20 December 2026. Draft LOE shared for review without commercials."], ["Godrej Agrovet Limited (Bangladesh)", "FMCG", "Dipesh", "Y", "Komrisk International", "LoE Negotiation", "9/7/26", "78", "400,000", "0.9", "Jan", "LoE has been shared"], ["Suzlon Energy Ltd", "Renewable Energy", "Nikhil", "Y", "Komtrol", "Proposal Sent", "11/4/26", "36", "400,000", "0.9", "Jan", "Nikhil to write to Gitanjali and check on the transactions they were busy with and if we can continue with the discussion now. Also ask IC to get in touch with Margret."], ["Grasims (Content)", "Conglomerate", "Soham", "Y", "Services", "LoE Sent", "11/23/26", "23", "400,000", "0.9", "Feb", "LoE sent, waiting for LoE inputs from them"], ["Refex Renewables & Infrastructure Limited", "Renewable Energy", "Samriddha", "Y", "Komrisk", "Proposal Sent", "12/1/26", "17", "300,000", "0.9", "Mar", "Proposal sent, further conversation to continue on 22nd December with New SPOC (Head CS)"], ["Tata Communications Limited", "Telecom", "Nikhil", "Y", "Komtrol", "LoE Sent", "11/20/26", "24", "250,000", "0.9", "Dec", "They feel that the pricing is a bit steep. We have reduced the price to 3 Lakh"], ["Gainwell Commosales", "Manufacturing", "Abhyudith", "Y", "Komrisk", "Scope", "", "", "150000", "0.9", "Mar", "Scope discussion going on"], ["", "", "", "", "", "", "", "Total", "40,449,000"]]</script>
+<script>
+/* sax-js
+# Blue Oak Model License
+
+Version 1.0.0
+
+## Purpose
+
+This license gives everyone as much permission to work with
+this software as possible, while protecting contributors
+from liability.
+
+## Acceptance
+
+In order to receive this license, you must agree to its
+rules.  The rules of this license are both obligations
+under that agreement and conditions to your license.
+You must not do anything with this software that triggers
+a rule that you cannot or will not follow.
+
+## Copyright
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe that contributor's
+copyright in it.
+
+## Notices
+
+You must ensure that everyone who gets a copy of
+any part of this software from you, with or without
+changes, also gets the text of this license or a link to
+<https://blueoakcouncil.org/license/1.0.0>.
+
+## Excuse
+
+If anyone notifies you in writing that you have not
+complied with [Notices](#notices), you can keep your
+license by taking all practical steps to comply within 30
+days after the notice.  If you do not do so, your license
+ends immediately.
+
+## Patent
+
+Each contributor licenses you to do everything with this
+software that would otherwise infringe any patent claims
+they can license or become able to license.
+
+## Reliability
+
+No contributor can revoke this license.
+
+## No Liability
+
+***As far as the law allows, this software comes as is,
+without any warranty or condition, and no contributor
+will be liable to anyone for any damages related to this
+software or this license, under any kind of legal claim.***
+*/
+;(function (sax) {
+  // wrapper for non-node envs
+  sax.parser = function (strict, opt) {
+    return new SAXParser(strict, opt)
+  }
+  sax.SAXParser = SAXParser
+  sax.SAXStream = SAXStream
+  sax.createStream = createStream
+
+  // When we pass the MAX_BUFFER_LENGTH position, start checking for buffer overruns.
+  // When we check, schedule the next check for MAX_BUFFER_LENGTH - (max(buffer lengths)),
+  // since that's the earliest that a buffer overrun could occur.  This way, checks are
+  // as rare as required, but as often as necessary to ensure never crossing this bound.
+  // Furthermore, buffers are only tested at most once per write(), so passing a very
+  // large string into write() might have undesirable effects, but this is manageable by
+  // the caller, so it is assumed to be safe.  Thus, a call to write() may, in the extreme
+  // edge case, result in creating at most one complete copy of the string passed in.
+  // Set to Infinity to have unlimited buffers.
+  sax.MAX_BUFFER_LENGTH = 64 * 1024
+
+  var buffers = [
+    'comment',
+    'sgmlDecl',
+    'textNode',
+    'tagName',
+    'doctype',
+    'procInstName',
+    'procInstBody',
+    'entity',
+    'attribName',
+    'attribValue',
+    'cdata',
+    'script',
+  ]
+
+  sax.EVENTS = [
+    'text',
+    'processinginstruction',
+    'sgmldeclaration',
+    'doctype',
+    'comment',
+    'opentagstart',
+    'attribute',
+    'opentag',
+    'closetag',
+    'opencdata',
+    'cdata',
+    'closecdata',
+    'error',
+    'end',
+    'ready',
+    'script',
+    'opennamespace',
+    'closenamespace',
+  ]
+
+  function SAXParser(strict, opt) {
+    if (!(this instanceof SAXParser)) {
+      return new SAXParser(strict, opt)
+    }
+
+    var parser = this
+    clearBuffers(parser)
+    parser.q = parser.c = ''
+    parser.bufferCheckPosition = sax.MAX_BUFFER_LENGTH
+    parser.encoding = null;
+    parser.opt = opt || {}
+    parser.opt.lowercase = parser.opt.lowercase || parser.opt.lowercasetags
+    parser.looseCase = parser.opt.lowercase ? 'toLowerCase' : 'toUpperCase'
+    parser.opt.maxEntityCount = parser.opt.maxEntityCount || 512
+    parser.opt.maxEntityDepth = parser.opt.maxEntityDepth || 4
+    parser.entityCount = parser.entityDepth = 0
+    parser.tags = []
+    parser.closed = parser.closedRoot = parser.sawRoot = false
+    parser.tag = parser.error = null
+    parser.strict = !!strict
+    parser.noscript = !!(strict || parser.opt.noscript)
+    parser.state = S.BEGIN
+    parser.strictEntities = parser.opt.strictEntities
+    parser.ENTITIES =
+      parser.strictEntities ?
+        Object.create(sax.XML_ENTITIES)
+      : Object.create(sax.ENTITIES)
+    parser.attribList = []
+
+    // namespaces form a prototype chain.
+    // it always points at the current tag,
+    // which protos to its parent tag.
+    if (parser.opt.xmlns) {
+      parser.ns = Object.create(rootNS)
+    }
+
+    // disallow unquoted attribute values if not otherwise configured
+    // and strict mode is true
+    if (parser.opt.unquotedAttributeValues === undefined) {
+      parser.opt.unquotedAttributeValues = !strict
+    }
+
+    // mostly just for error reporting
+    parser.trackPosition = parser.opt.position !== false
+    if (parser.trackPosition) {
+      parser.position = parser.line = parser.column = 0
+    }
+    emit(parser, 'onready')
+  }
+
+  if (!Object.create) {
+    Object.create = function (o) {
+      function F() {}
+      F.prototype = o
+      var newf = new F()
+      return newf
+    }
+  }
+
+  if (!Object.keys) {
+    Object.keys = function (o) {
+      var a = []
+      for (var i in o) if (o.hasOwnProperty(i)) a.push(i)
+      return a
+    }
+  }
+
+  function checkBufferLength(parser) {
+    var maxAllowed = Math.max(sax.MAX_BUFFER_LENGTH, 10)
+    var maxActual = 0
+    for (var i = 0, l = buffers.length; i < l; i++) {
+      var len = parser[buffers[i]].length
+      if (len > maxAllowed) {
+        // Text/cdata nodes can get big, and since they're buffered,
+        // we can get here under normal conditions.
+        // Avoid issues by emitting the text node now,
+        // so at least it won't get any bigger.
+        switch (buffers[i]) {
+          case 'textNode':
+            closeText(parser)
+            break
+
+          case 'cdata':
+            emitNode(parser, 'oncdata', parser.cdata)
+            parser.cdata = ''
+            break
+
+          case 'script':
+            emitNode(parser, 'onscript', parser.script)
+            parser.script = ''
+            break
+
+          default:
+            error(parser, 'Max buffer length exceeded: ' + buffers[i])
+        }
+      }
+      maxActual = Math.max(maxActual, len)
+    }
+    // schedule the next check for the earliest possible buffer overrun.
+    var m = sax.MAX_BUFFER_LENGTH - maxActual
+    parser.bufferCheckPosition = m + parser.position
+  }
+
+  function clearBuffers(parser) {
+    for (var i = 0, l = buffers.length; i < l; i++) {
+      parser[buffers[i]] = ''
+    }
+  }
+
+  function flushBuffers(parser) {
+    closeText(parser)
+    if (parser.cdata !== '') {
+      emitNode(parser, 'oncdata', parser.cdata)
+      parser.cdata = ''
+    }
+    if (parser.script !== '') {
+      emitNode(parser, 'onscript', parser.script)
+      parser.script = ''
+    }
+  }
+
+  SAXParser.prototype = {
+    end: function () {
+      end(this)
+    },
+    write: write,
+    resume: function () {
+      this.error = null
+      return this
+    },
+    close: function () {
+      return this.write(null)
+    },
+    flush: function () {
+      flushBuffers(this)
+    },
+  }
+
+  var Stream
+  try {
+    Stream = require('stream').Stream
+  } catch (ex) {
+    Stream = function () {}
+  }
+  if (!Stream) Stream = function () {}
+
+  var streamWraps = sax.EVENTS.filter(function (ev) {
+    return ev !== 'error' && ev !== 'end'
+  })
+
+  function createStream(strict, opt) {
+    return new SAXStream(strict, opt)
+  }
+
+  function determineBufferEncoding(data, isEnd) {
+    // BOM-based detection is the most reliable signal when present.
+    if (data.length >= 2) {
+      if (data[0] === 0xff && data[1] === 0xfe) {
+        return 'utf-16le'
+      }
+
+      if (data[0] === 0xfe && data[1] === 0xff) {
+        return 'utf-16be'
+      }
+    }
+
+    if (data.length >= 3 && data[0] === 0xef && data[1] === 0xbb && data[2] === 0xbf) {
+      return 'utf8'
+    }
+
+    if (data.length >= 4) {
+      // XML documents without a BOM still start with "<?xml", which is enough
+      // to distinguish UTF-16LE/BE from UTF-8 by looking at the zero bytes.
+      if (data[0] === 0x3c && data[1] === 0x00 && data[2] === 0x3f && data[3] === 0x00) {
+        return 'utf-16le'
+      }
+
+      if (data[0] === 0x00 && data[1] === 0x3c && data[2] === 0x00 && data[3] === 0x3f) {
+        return 'utf-16be'
+      }
+
+      return 'utf8'
+    }
+
+    return isEnd ? 'utf8' : null
+  }
+
+  function SAXStream(strict, opt) {
+    if (!(this instanceof SAXStream)) {
+      return new SAXStream(strict, opt)
+    }
+
+    Stream.apply(this)
+
+    this._parser = new SAXParser(strict, opt)
+    this.writable = true
+    this.readable = true
+
+    var me = this
+
+    this._parser.onend = function () {
+      me.emit('end')
+    }
+
+    this._parser.onerror = function (er) {
+      me.emit('error', er)
+
+      // if didn't throw, then means error was handled.
+      // go ahead and clear error, so we can write again.
+      me._parser.error = null
+    }
+
+    this._decoder = null
+    this._decoderBuffer = null
+    streamWraps.forEach(function (ev) {
+      Object.defineProperty(me, 'on' + ev, {
+        get: function () {
+          return me._parser['on' + ev]
+        },
+        set: function (h) {
+          if (!h) {
+            me.removeAllListeners(ev)
+            me._parser['on' + ev] = h
+            return h
+          }
+          me.on(ev, h)
+        },
+        enumerable: true,
+        configurable: false,
+      })
+    })
+  }
+
+  SAXStream.prototype = Object.create(Stream.prototype, {
+    constructor: {
+      value: SAXStream,
+    },
+  })
+
+  SAXStream.prototype._decodeBuffer = function (data, isEnd) {
+    if (this._decoderBuffer) {
+      // Keep incomplete leading bytes until we have enough data to infer the
+      // stream encoding, then decode the buffered prefix together with the next chunk.
+      data = Buffer.concat([this._decoderBuffer, data])
+      this._decoderBuffer = null
+    }
+
+    if (!this._decoder) {
+      var encoding = determineBufferEncoding(data, isEnd)
+      if (!encoding) {
+        // A very short first chunk may not contain enough bytes to detect the
+        // encoding yet, so defer decoding until the next write/end call.
+        this._decoderBuffer = data
+        return ''
+      }
+
+      // Store the detected transport encoding so strict mode can compare it
+      // with the optional encoding declared in the XML prolog later on.
+      this._parser.encoding = encoding
+      this._decoder = new TextDecoder(encoding)
+    }
+
+    return this._decoder.decode(data, { stream: !isEnd })
+  }
+
+  SAXStream.prototype.write = function (data) {
+    if (
+      typeof Buffer === 'function' &&
+      typeof Buffer.isBuffer === 'function' &&
+      Buffer.isBuffer(data)
+    ) {
+      data = this._decodeBuffer(data, false)
+    } else if (this._decoderBuffer) {
+      // Flush any buffered binary prefix before handling a string chunk.
+      // This only matters if the caller mixes Buffer and string writes (used in test).
+      var remaining = this._decodeBuffer(Buffer.alloc(0), true)
+      if (remaining) {
+        this._parser.write(remaining)
+        this.emit('data', remaining)
+      }
+    }
+
+    this._parser.write(data.toString())
+    this.emit('data', data)
+    return true
+  }
+
+  SAXStream.prototype.end = function (chunk) {
+    if (chunk && chunk.length) {
+      this.write(chunk)
+    }
+    // Flush any remaining decoded data from the TextDecoder
+    if (this._decoderBuffer) {
+      var finalChunk = this._decodeBuffer(Buffer.alloc(0), true)
+      if (finalChunk) {
+        this._parser.write(finalChunk)
+        this.emit('data', finalChunk)
+      }
+    } else if (this._decoder) {
+      var remaining = this._decoder.decode()
+      if (remaining) {
+        this._parser.write(remaining)
+        this.emit('data', remaining)
+      }
+    }
+    this._parser.end()
+    return true
+  }
+
+  SAXStream.prototype.on = function (ev, handler) {
+    var me = this
+    if (!me._parser['on' + ev] && streamWraps.indexOf(ev) !== -1) {
+      me._parser['on' + ev] = function () {
+        var args =
+          arguments.length === 1 ?
+            [arguments[0]]
+          : Array.apply(null, arguments)
+        args.splice(0, 0, ev)
+        me.emit.apply(me, args)
+      }
+    }
+
+    return Stream.prototype.on.call(me, ev, handler)
+  }
+
+  // this really needs to be replaced with character classes.
+  // XML allows all manner of ridiculous numbers and digits.
+  var CDATAre = /^\[CDATA\[$/i
+  var DOCTYPEre = /^DOCTYPE$/i
+  var XML_NAMESPACE = 'http://www.w3.org/XML/1998/namespace'
+  var XMLNS_NAMESPACE = 'http://www.w3.org/2000/xmlns/'
+  var rootNS = { xml: XML_NAMESPACE, xmlns: XMLNS_NAMESPACE }
+
+  // http://www.w3.org/TR/REC-xml/#NT-NameStartChar
+  // This implementation works on strings, a single character at a time
+  // as such, it cannot ever support astral-plane characters (10000-EFFFF)
+  // without a significant breaking change to either this  parser, or the
+  // JavaScript language.  Implementation of an emoji-capable xml parser
+  // is left as an exercise for the reader.
+  var nameStart =
+    /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/
+
+  var nameBody =
+    /[:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/
+
+  var entityStart =
+    /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD]/
+  var entityBody =
+    /[#:_A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C-\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD\u00B7\u0300-\u036F\u203F-\u2040.\d-]/
+
+  function isWhitespace(c) {
+    return c === ' ' || c === '\n' || c === '\r' || c === '\t'
+  }
+
+  function isQuote(c) {
+    return c === '"' || c === "'"
+  }
+
+  function isAttribEnd(c) {
+    return c === '>' || isWhitespace(c)
+  }
+
+  function isMatch(regex, c) {
+    return regex.test(c)
+  }
+
+  function notMatch(regex, c) {
+    return !isMatch(regex, c)
+  }
+
+  var S = 0
+  sax.STATE = {
+    BEGIN: S++, // leading byte order mark or whitespace
+    BEGIN_WHITESPACE: S++, // leading whitespace
+    TEXT: S++, // general stuff
+    TEXT_ENTITY: S++, // &amp and such.
+    OPEN_WAKA: S++, // <
+    SGML_DECL: S++, // <!BLARG
+    SGML_DECL_QUOTED: S++, // <!BLARG foo "bar
+    DOCTYPE: S++, // <!DOCTYPE
+    DOCTYPE_QUOTED: S++, // <!DOCTYPE "//blah
+    DOCTYPE_DTD: S++, // <!DOCTYPE "//blah" [ ...
+    DOCTYPE_DTD_QUOTED: S++, // <!DOCTYPE "//blah" [ "foo
+    COMMENT_STARTING: S++, // <!-
+    COMMENT: S++, // XML comment 
+    COMMENT_ENDING: S++, // XML comment  blah -
+    COMMENT_ENDED: S++, // XML comment  blah --
+    CDATA: S++, // <![CDATA[ something
+    CDATA_ENDING: S++, // ]
+    CDATA_ENDING_2: S++, // ]]
+    PROC_INST: S++, // <?hi
+    PROC_INST_BODY: S++, // <?hi there
+    PROC_INST_ENDING: S++, // <?hi "there" ?
+    OPEN_TAG: S++, // <strong
+    OPEN_TAG_SLASH: S++, // <strong /
+    ATTRIB: S++, // <a
+    ATTRIB_NAME: S++, // <a foo
+    ATTRIB_NAME_SAW_WHITE: S++, // <a foo _
+    ATTRIB_VALUE: S++, // <a foo=
+    ATTRIB_VALUE_QUOTED: S++, // <a foo="bar
+    ATTRIB_VALUE_CLOSED: S++, // <a foo="bar"
+    ATTRIB_VALUE_UNQUOTED: S++, // <a foo=bar
+    ATTRIB_VALUE_ENTITY_Q: S++, // <foo bar="&quot;"
+    ATTRIB_VALUE_ENTITY_U: S++, // <foo bar=&quot
+    CLOSE_TAG: S++, // </a
+    CLOSE_TAG_SAW_WHITE: S++, // </a   >
+    SCRIPT: S++, // script  ...
+    SCRIPT_ENDING: S++, // script  ... <
+  }
+
+  sax.XML_ENTITIES = Object.assign(Object.create(null), {
+    amp: '&',
+    gt: '>',
+    lt: '<',
+    quot: '"',
+    apos: "'",
+  })
+
+  sax.ENTITIES = Object.assign(Object.create(null), {
+    amp: '&',
+    gt: '>',
+    lt: '<',
+    quot: '"',
+    apos: "'",
+    AElig: 198,
+    Aacute: 193,
+    Acirc: 194,
+    Agrave: 192,
+    Aring: 197,
+    Atilde: 195,
+    Auml: 196,
+    Ccedil: 199,
+    ETH: 208,
+    Eacute: 201,
+    Ecirc: 202,
+    Egrave: 200,
+    Euml: 203,
+    Iacute: 205,
+    Icirc: 206,
+    Igrave: 204,
+    Iuml: 207,
+    Ntilde: 209,
+    Oacute: 211,
+    Ocirc: 212,
+    Ograve: 210,
+    Oslash: 216,
+    Otilde: 213,
+    Ouml: 214,
+    THORN: 222,
+    Uacute: 218,
+    Ucirc: 219,
+    Ugrave: 217,
+    Uuml: 220,
+    Yacute: 221,
+    aacute: 225,
+    acirc: 226,
+    aelig: 230,
+    agrave: 224,
+    aring: 229,
+    atilde: 227,
+    auml: 228,
+    ccedil: 231,
+    eacute: 233,
+    ecirc: 234,
+    egrave: 232,
+    eth: 240,
+    euml: 235,
+    iacute: 237,
+    icirc: 238,
+    igrave: 236,
+    iuml: 239,
+    ntilde: 241,
+    oacute: 243,
+    ocirc: 244,
+    ograve: 242,
+    oslash: 248,
+    otilde: 245,
+    ouml: 246,
+    szlig: 223,
+    thorn: 254,
+    uacute: 250,
+    ucirc: 251,
+    ugrave: 249,
+    uuml: 252,
+    yacute: 253,
+    yuml: 255,
+    copy: 169,
+    reg: 174,
+    nbsp: 160,
+    iexcl: 161,
+    cent: 162,
+    pound: 163,
+    curren: 164,
+    yen: 165,
+    brvbar: 166,
+    sect: 167,
+    uml: 168,
+    ordf: 170,
+    laquo: 171,
+    not: 172,
+    shy: 173,
+    macr: 175,
+    deg: 176,
+    plusmn: 177,
+    sup1: 185,
+    sup2: 178,
+    sup3: 179,
+    acute: 180,
+    micro: 181,
+    para: 182,
+    middot: 183,
+    cedil: 184,
+    ordm: 186,
+    raquo: 187,
+    frac14: 188,
+    frac12: 189,
+    frac34: 190,
+    iquest: 191,
+    times: 215,
+    divide: 247,
+    OElig: 338,
+    oelig: 339,
+    Scaron: 352,
+    scaron: 353,
+    Yuml: 376,
+    fnof: 402,
+    circ: 710,
+    tilde: 732,
+    Alpha: 913,
+    Beta: 914,
+    Gamma: 915,
+    Delta: 916,
+    Epsilon: 917,
+    Zeta: 918,
+    Eta: 919,
+    Theta: 920,
+    Iota: 921,
+    Kappa: 922,
+    Lambda: 923,
+    Mu: 924,
+    Nu: 925,
+    Xi: 926,
+    Omicron: 927,
+    Pi: 928,
+    Rho: 929,
+    Sigma: 931,
+    Tau: 932,
+    Upsilon: 933,
+    Phi: 934,
+    Chi: 935,
+    Psi: 936,
+    Omega: 937,
+    alpha: 945,
+    beta: 946,
+    gamma: 947,
+    delta: 948,
+    epsilon: 949,
+    zeta: 950,
+    eta: 951,
+    theta: 952,
+    iota: 953,
+    kappa: 954,
+    lambda: 955,
+    mu: 956,
+    nu: 957,
+    xi: 958,
+    omicron: 959,
+    pi: 960,
+    rho: 961,
+    sigmaf: 962,
+    sigma: 963,
+    tau: 964,
+    upsilon: 965,
+    phi: 966,
+    chi: 967,
+    psi: 968,
+    omega: 969,
+    thetasym: 977,
+    upsih: 978,
+    piv: 982,
+    ensp: 8194,
+    emsp: 8195,
+    thinsp: 8201,
+    zwnj: 8204,
+    zwj: 8205,
+    lrm: 8206,
+    rlm: 8207,
+    ndash: 8211,
+    mdash: 8212,
+    lsquo: 8216,
+    rsquo: 8217,
+    sbquo: 8218,
+    ldquo: 8220,
+    rdquo: 8221,
+    bdquo: 8222,
+    dagger: 8224,
+    Dagger: 8225,
+    bull: 8226,
+    hellip: 8230,
+    permil: 8240,
+    prime: 8242,
+    Prime: 8243,
+    lsaquo: 8249,
+    rsaquo: 8250,
+    oline: 8254,
+    frasl: 8260,
+    euro: 8364,
+    image: 8465,
+    weierp: 8472,
+    real: 8476,
+    trade: 8482,
+    alefsym: 8501,
+    larr: 8592,
+    uarr: 8593,
+    rarr: 8594,
+    darr: 8595,
+    harr: 8596,
+    crarr: 8629,
+    lArr: 8656,
+    uArr: 8657,
+    rArr: 8658,
+    dArr: 8659,
+    hArr: 8660,
+    forall: 8704,
+    part: 8706,
+    exist: 8707,
+    empty: 8709,
+    nabla: 8711,
+    isin: 8712,
+    notin: 8713,
+    ni: 8715,
+    prod: 8719,
+    sum: 8721,
+    minus: 8722,
+    lowast: 8727,
+    radic: 8730,
+    prop: 8733,
+    infin: 8734,
+    ang: 8736,
+    and: 8743,
+    or: 8744,
+    cap: 8745,
+    cup: 8746,
+    int: 8747,
+    there4: 8756,
+    sim: 8764,
+    cong: 8773,
+    asymp: 8776,
+    ne: 8800,
+    equiv: 8801,
+    le: 8804,
+    ge: 8805,
+    sub: 8834,
+    sup: 8835,
+    nsub: 8836,
+    sube: 8838,
+    supe: 8839,
+    oplus: 8853,
+    otimes: 8855,
+    perp: 8869,
+    sdot: 8901,
+    lceil: 8968,
+    rceil: 8969,
+    lfloor: 8970,
+    rfloor: 8971,
+    lang: 9001,
+    rang: 9002,
+    loz: 9674,
+    spades: 9824,
+    clubs: 9827,
+    hearts: 9829,
+    diams: 9830,
+  })
+
+  Object.keys(sax.ENTITIES).forEach(function (key) {
+    var e = sax.ENTITIES[key]
+    var s = typeof e === 'number' ? String.fromCharCode(e) : e
+    sax.ENTITIES[key] = s
+  })
+
+  for (var s in sax.STATE) {
+    sax.STATE[sax.STATE[s]] = s
+  }
+
+  // shorthand
+  S = sax.STATE
+
+  function emit(parser, event, data) {
+    parser[event] && parser[event](data)
+  }
+
+  function getDeclaredEncoding(body) {
+    var match = body && body.match(/(?:^|\s)encoding\s*=\s*(['"])([^'"]+)\1/i)
+    return match ? match[2] : null
+  }
+
+  function normalizeEncodingName(encoding) {
+    if (!encoding) {
+      return null
+    }
+
+    return encoding.toLowerCase().replace(/[^a-z0-9]/g, '')
+  }
+
+  function encodingsMatch(detectedEncoding, declaredEncoding) {
+    const detected = normalizeEncodingName(detectedEncoding)
+    const declared = normalizeEncodingName(declaredEncoding)
+
+    if (!detected || !declared) {
+      return true
+    }
+
+    if (declared === 'utf16') {
+      return detected === 'utf16le' || detected === 'utf16be'
+    }
+
+    return detected === declared
+  }
+
+  function validateXmlDeclarationEncoding(parser, data) {
+    if (
+      !parser.strict ||
+      !parser.encoding ||
+      !data ||
+      data.name !== 'xml'
+    ) {
+      return
+    }
+
+    var declaredEncoding = getDeclaredEncoding(data.body)
+    if (
+      declaredEncoding &&
+      !encodingsMatch(parser.encoding, declaredEncoding)
+    ) {
+      strictFail(
+        parser,
+        'XML declaration encoding ' +
+          declaredEncoding +
+          ' does not match detected stream encoding ' +
+          parser.encoding.toUpperCase()
+      )
+    }
+  }
+
+  function emitNode(parser, nodeType, data) {
+    if (parser.textNode) closeText(parser)
+    emit(parser, nodeType, data)
+  }
+
+  function closeText(parser) {
+    parser.textNode = textopts(parser.opt, parser.textNode)
+    if (parser.textNode) emit(parser, 'ontext', parser.textNode)
+    parser.textNode = ''
+  }
+
+  function textopts(opt, text) {
+    if (opt.trim) text = text.trim()
+    if (opt.normalize) text = text.replace(/\s+/g, ' ')
+    return text
+  }
+
+  function error(parser, er) {
+    closeText(parser)
+    if (parser.trackPosition) {
+      er +=
+        '\nLine: ' +
+        parser.line +
+        '\nColumn: ' +
+        parser.column +
+        '\nChar: ' +
+        parser.c
+    }
+    er = new Error(er)
+    parser.error = er
+    emit(parser, 'onerror', er)
+    return parser
+  }
+
+  function end(parser) {
+    if (parser.sawRoot && !parser.closedRoot)
+      strictFail(parser, 'Unclosed root tag')
+    if (
+      parser.state !== S.BEGIN &&
+      parser.state !== S.BEGIN_WHITESPACE &&
+      parser.state !== S.TEXT
+    ) {
+      error(parser, 'Unexpected end')
+    }
+    closeText(parser)
+    parser.c = ''
+    parser.closed = true
+    emit(parser, 'onend')
+    SAXParser.call(parser, parser.strict, parser.opt)
+    return parser
+  }
+
+  function strictFail(parser, message) {
+    if (typeof parser !== 'object' || !(parser instanceof SAXParser)) {
+      throw new Error('bad call to strictFail')
+    }
+    if (parser.strict) {
+      error(parser, message)
+    }
+  }
+
+  function newTag(parser) {
+    if (!parser.strict) parser.tagName = parser.tagName[parser.looseCase]()
+    var parent = parser.tags[parser.tags.length - 1] || parser
+    var tag = (parser.tag = { name: parser.tagName, attributes: {} })
+
+    // will be overridden if tag contails an xmlns="foo" or xmlns:foo="bar"
+    if (parser.opt.xmlns) {
+      tag.ns = parent.ns
+    }
+    parser.attribList.length = 0
+    emitNode(parser, 'onopentagstart', tag)
+  }
+
+  function qname(name, attribute) {
+    var i = name.indexOf(':')
+    var qualName = i < 0 ? ['', name] : name.split(':')
+    var prefix = qualName[0]
+    var local = qualName[1]
+
+    // <x "xmlns"="http://foo">
+    if (attribute && name === 'xmlns') {
+      prefix = 'xmlns'
+      local = ''
+    }
+
+    return { prefix: prefix, local: local }
+  }
+
+  function attrib(parser) {
+    if (!parser.strict) {
+      parser.attribName = parser.attribName[parser.looseCase]()
+    }
+
+    if (
+      parser.attribList.indexOf(parser.attribName) !== -1 ||
+      parser.tag.attributes.hasOwnProperty(parser.attribName)
+    ) {
+      parser.attribName = parser.attribValue = ''
+      return
+    }
+
+    if (parser.opt.xmlns) {
+      var qn = qname(parser.attribName, true)
+      var prefix = qn.prefix
+      var local = qn.local
+
+      if (prefix === 'xmlns') {
+        // namespace binding attribute. push the binding into scope
+        if (local === 'xml' && parser.attribValue !== XML_NAMESPACE) {
+          strictFail(
+            parser,
+            'xml: prefix must be bound to ' +
+              XML_NAMESPACE +
+              '\n' +
+              'Actual: ' +
+              parser.attribValue
+          )
+        } else if (
+          local === 'xmlns' &&
+          parser.attribValue !== XMLNS_NAMESPACE
+        ) {
+          strictFail(
+            parser,
+            'xmlns: prefix must be bound to ' +
+              XMLNS_NAMESPACE +
+              '\n' +
+              'Actual: ' +
+              parser.attribValue
+          )
+        } else {
+          var tag = parser.tag
+          var parent = parser.tags[parser.tags.length - 1] || parser
+          if (tag.ns === parent.ns) {
+            tag.ns = Object.create(parent.ns)
+          }
+          tag.ns[local] = parser.attribValue
+        }
+      }
+
+      // defer onattribute events until all attributes have been seen
+      // so any new bindings can take effect. preserve attribute order
+      // so deferred events can be emitted in document order
+      parser.attribList.push([parser.attribName, parser.attribValue])
+    } else {
+      // in non-xmlns mode, we can emit the event right away
+      parser.tag.attributes[parser.attribName] = parser.attribValue
+      emitNode(parser, 'onattribute', {
+        name: parser.attribName,
+        value: parser.attribValue,
+      })
+    }
+
+    parser.attribName = parser.attribValue = ''
+  }
+
+  function openTag(parser, selfClosing) {
+    if (parser.opt.xmlns) {
+      // emit namespace binding events
+      var tag = parser.tag
+
+      // add namespace info to tag
+      var qn = qname(parser.tagName)
+      tag.prefix = qn.prefix
+      tag.local = qn.local
+      tag.uri = tag.ns[qn.prefix] || ''
+
+      if (tag.prefix && !tag.uri) {
+        strictFail(
+          parser,
+          'Unbound namespace prefix: ' + JSON.stringify(parser.tagName)
+        )
+        tag.uri = qn.prefix
+      }
+
+      var parent = parser.tags[parser.tags.length - 1] || parser
+      if (tag.ns && parent.ns !== tag.ns) {
+        Object.keys(tag.ns).forEach(function (p) {
+          emitNode(parser, 'onopennamespace', {
+            prefix: p,
+            uri: tag.ns[p],
+          })
+        })
+      }
+
+      // handle deferred onattribute events
+      // Note: do not apply default ns to attributes:
+      //   http://www.w3.org/TR/REC-xml-names/#defaulting
+      for (var i = 0, l = parser.attribList.length; i < l; i++) {
+        var nv = parser.attribList[i]
+        var name = nv[0]
+        var value = nv[1]
+        var qualName = qname(name, true)
+        var prefix = qualName.prefix
+        var local = qualName.local
+        var uri = prefix === '' ? '' : tag.ns[prefix] || ''
+        var a = {
+          name: name,
+          value: value,
+          prefix: prefix,
+          local: local,
+          uri: uri,
+        }
+
+        // if there's any attributes with an undefined namespace,
+        // then fail on them now.
+        if (prefix && prefix !== 'xmlns' && !uri) {
+          strictFail(
+            parser,
+            'Unbound namespace prefix: ' + JSON.stringify(prefix)
+          )
+          a.uri = prefix
+        }
+        parser.tag.attributes[name] = a
+        emitNode(parser, 'onattribute', a)
+      }
+      parser.attribList.length = 0
+    }
+
+    parser.tag.isSelfClosing = !!selfClosing
+
+    // process the tag
+    parser.sawRoot = true
+    parser.tags.push(parser.tag)
+    emitNode(parser, 'onopentag', parser.tag)
+    if (!selfClosing) {
+      // special case for script in non-strict mode.
+      if (!parser.noscript && parser.tagName.toLowerCase() === 'script') {
+        parser.state = S.SCRIPT
+      } else {
+        parser.state = S.TEXT
+      }
+      parser.tag = null
+      parser.tagName = ''
+    }
+    parser.attribName = parser.attribValue = ''
+    parser.attribList.length = 0
+  }
+
+  function closeTag(parser) {
+    if (!parser.tagName) {
+      strictFail(parser, 'Weird empty close tag.')
+      parser.textNode += '</>'
+      parser.state = S.TEXT
+      return
+    }
+
+    if (parser.script) {
+      if (parser.tagName !== 'script') {
+        parser.script += '</' + parser.tagName + '>'
+        parser.tagName = ''
+        parser.state = S.SCRIPT
+        return
+      }
+      emitNode(parser, 'onscript', parser.script)
+      parser.script = ''
+    }
+
+    // first make sure that the closing tag actually exists.
+    // <a><b></c></b></a> will close everything, otherwise.
+    var t = parser.tags.length
+    var tagName = parser.tagName
+    if (!parser.strict) {
+      tagName = tagName[parser.looseCase]()
+    }
+    var closeTo = tagName
+    while (t--) {
+      var close = parser.tags[t]
+      if (close.name !== closeTo) {
+        // fail the first time in strict mode
+        strictFail(parser, 'Unexpected close tag')
+      } else {
+        break
+      }
+    }
+
+    // didn't find it.  we already failed for strict, so just abort.
+    if (t < 0) {
+      strictFail(parser, 'Unmatched closing tag: ' + parser.tagName)
+      parser.textNode += '</' + parser.tagName + '>'
+      parser.state = S.TEXT
+      return
+    }
+    parser.tagName = tagName
+    var s = parser.tags.length
+    while (s-- > t) {
+      var tag = (parser.tag = parser.tags.pop())
+      parser.tagName = parser.tag.name
+      emitNode(parser, 'onclosetag', parser.tagName)
+
+      var x = {}
+      for (var i in tag.ns) {
+        x[i] = tag.ns[i]
+      }
+
+      var parent = parser.tags[parser.tags.length - 1] || parser
+      if (parser.opt.xmlns && tag.ns !== parent.ns) {
+        // remove namespace bindings introduced by tag
+        Object.keys(tag.ns).forEach(function (p) {
+          var n = tag.ns[p]
+          emitNode(parser, 'onclosenamespace', { prefix: p, uri: n })
+        })
+      }
+    }
+    if (t === 0) parser.closedRoot = true
+    parser.tagName = parser.attribValue = parser.attribName = ''
+    parser.attribList.length = 0
+    parser.state = S.TEXT
+  }
+
+  function parseEntity(parser) {
+    var entity = parser.entity
+    var entityLC = entity.toLowerCase()
+    var num
+    var numStr = ''
+
+    if (parser.ENTITIES[entity]) {
+      return parser.ENTITIES[entity]
+    }
+    if (parser.ENTITIES[entityLC]) {
+      return parser.ENTITIES[entityLC]
+    }
+    entity = entityLC
+    if (entity.charAt(0) === '#') {
+      if (entity.charAt(1) === 'x') {
+        entity = entity.slice(2)
+        num = parseInt(entity, 16)
+        numStr = num.toString(16)
+      } else {
+        entity = entity.slice(1)
+        num = parseInt(entity, 10)
+        numStr = num.toString(10)
+      }
+    }
+    entity = entity.replace(/^0+/, '')
+    if (
+      isNaN(num) ||
+      numStr.toLowerCase() !== entity ||
+      num < 0 ||
+      num > 0x10ffff ||
+      !isXmlChar(num)
+    ) {
+      strictFail(parser, 'Invalid character entity')
+      return '&' + parser.entity + ';'
+    }
+
+    return String.fromCodePoint(num)
+  }
+
+  // Returns true if `num` is a code point that matches the XML `Char`
+  // production, false otherwise. Character references that resolve to a
+  // character outside this range (e.g. surrogates or restricted control
+  // characters) are not well-formed.
+  // https://www.w3.org/TR/REC-xml/#NT-Char
+  // https://www.w3.org/TR/REC-xml/#wf-Legalchar
+  function isXmlChar(num) {
+    return (
+      num === 0x9 ||
+      num === 0xa ||
+      num === 0xd ||
+      (num >= 0x20 && num <= 0xd7ff) ||
+      (num >= 0xe000 && num <= 0xfffd) ||
+      (num >= 0x10000 && num <= 0x10ffff)
+    )
+  }
+
+  function beginWhiteSpace(parser, c) {
+    if (c === '<') {
+      parser.state = S.OPEN_WAKA
+      parser.startTagPosition = parser.position
+    } else if (!isWhitespace(c)) {
+      // have to process this as a text node.
+      // weird, but happens.
+      strictFail(parser, 'Non-whitespace before first tag.')
+      parser.textNode = c
+      parser.state = S.TEXT
+    }
+  }
+
+  function charAt(chunk, i) {
+    var result = ''
+    if (i < chunk.length) {
+      result = chunk.charAt(i)
+    }
+    return result
+  }
+
+  function write(chunk) {
+    var parser = this
+    if (this.error) {
+      throw this.error
+    }
+    if (parser.closed) {
+      return error(
+        parser,
+        'Cannot write after close. Assign an onready handler.'
+      )
+    }
+    if (chunk === null) {
+      return end(parser)
+    }
+    if (typeof chunk === 'object') {
+      chunk = chunk.toString()
+    }
+    var i = 0
+    var c = ''
+    while (true) {
+      c = charAt(chunk, i++)
+      parser.c = c
+
+      if (!c) {
+        break
+      }
+
+      if (parser.trackPosition) {
+        parser.position++
+        if (c === '\n') {
+          parser.line++
+          parser.column = 0
+        } else {
+          parser.column++
+        }
+      }
+
+      switch (parser.state) {
+        case S.BEGIN:
+          parser.state = S.BEGIN_WHITESPACE
+          if (c === '\uFEFF') {
+            continue
+          }
+          beginWhiteSpace(parser, c)
+          continue
+
+        case S.BEGIN_WHITESPACE:
+          beginWhiteSpace(parser, c)
+          continue
+
+        case S.TEXT:
+          if (parser.sawRoot && !parser.closedRoot) {
+            var starti = i - 1
+            while (c && c !== '<' && c !== '&') {
+              c = charAt(chunk, i++)
+              if (c && parser.trackPosition) {
+                parser.position++
+                if (c === '\n') {
+                  parser.line++
+                  parser.column = 0
+                } else {
+                  parser.column++
+                }
+              }
+            }
+            parser.textNode += chunk.substring(starti, i - 1)
+          }
+          if (
+            c === '<' &&
+            !(parser.sawRoot && parser.closedRoot && !parser.strict)
+          ) {
+            parser.state = S.OPEN_WAKA
+            parser.startTagPosition = parser.position
+          } else {
+            if (
+              !isWhitespace(c) &&
+              (!parser.sawRoot || parser.closedRoot)
+            ) {
+              strictFail(parser, 'Text data outside of root node.')
+            }
+            if (c === '&') {
+              parser.state = S.TEXT_ENTITY
+            } else {
+              parser.textNode += c
+            }
+          }
+          continue
+
+        case S.SCRIPT:
+          // only non-strict
+          if (c === '<') {
+            parser.state = S.SCRIPT_ENDING
+          } else {
+            parser.script += c
+          }
+          continue
+
+        case S.SCRIPT_ENDING:
+          if (c === '/') {
+            parser.state = S.CLOSE_TAG
+          } else {
+            parser.script += '<' + c
+            parser.state = S.SCRIPT
+          }
+          continue
+
+        case S.OPEN_WAKA:
+          // either a /, ?, !, or text is coming next.
+          if (c === '!') {
+            parser.state = S.SGML_DECL
+            parser.sgmlDecl = ''
+          } else if (isWhitespace(c)) {
+            // wait for it...
+          } else if (isMatch(nameStart, c)) {
+            parser.state = S.OPEN_TAG
+            parser.tagName = c
+          } else if (c === '/') {
+            parser.state = S.CLOSE_TAG
+            parser.tagName = ''
+          } else if (c === '?') {
+            parser.state = S.PROC_INST
+            parser.procInstName = parser.procInstBody = ''
+          } else {
+            strictFail(parser, 'Unencoded <')
+            // if there was some whitespace, then add that in.
+            if (parser.startTagPosition + 1 < parser.position) {
+              var pad = parser.position - parser.startTagPosition
+              c = new Array(pad).join(' ') + c
+            }
+            parser.textNode += '<' + c
+            parser.state = S.TEXT
+          }
+          continue
+
+        case S.SGML_DECL:
+          if (parser.sgmlDecl + c === '--') {
+            parser.state = S.COMMENT
+            parser.comment = ''
+            parser.sgmlDecl = ''
+            continue
+          }
+
+          if (
+            parser.doctype &&
+            parser.doctype !== true &&
+            parser.sgmlDecl
+          ) {
+            parser.state = S.DOCTYPE_DTD
+            parser.doctype += '<!' + parser.sgmlDecl + c
+            parser.sgmlDecl = ''
+          } else if (CDATAre.test(parser.sgmlDecl + c)) {
+            emitNode(parser, 'onopencdata')
+            parser.state = S.CDATA
+            parser.sgmlDecl = ''
+            parser.cdata = ''
+          } else if (DOCTYPEre.test(parser.sgmlDecl + c)) {
+            parser.state = S.DOCTYPE
+            if (parser.doctype || parser.sawRoot) {
+              strictFail(
+                parser,
+                'Inappropriately located doctype declaration'
+              )
+            }
+            parser.doctype = ''
+            parser.sgmlDecl = ''
+          } else if (c === '>') {
+            emitNode(parser, 'onsgmldeclaration', parser.sgmlDecl)
+            parser.sgmlDecl = ''
+            parser.state = S.TEXT
+          } else if (isQuote(c)) {
+            parser.state = S.SGML_DECL_QUOTED
+            parser.sgmlDecl += c
+          } else {
+            parser.sgmlDecl += c
+          }
+          continue
+
+        case S.SGML_DECL_QUOTED:
+          if (c === parser.q) {
+            parser.state = S.SGML_DECL
+            parser.q = ''
+          }
+          parser.sgmlDecl += c
+          continue
+
+        case S.DOCTYPE:
+          if (c === '>') {
+            parser.state = S.TEXT
+            emitNode(parser, 'ondoctype', parser.doctype)
+            parser.doctype = true // just remember that we saw it.
+          } else {
+            parser.doctype += c
+            if (c === '[') {
+              parser.state = S.DOCTYPE_DTD
+            } else if (isQuote(c)) {
+              parser.state = S.DOCTYPE_QUOTED
+              parser.q = c
+            }
+          }
+          continue
+
+        case S.DOCTYPE_QUOTED:
+          parser.doctype += c
+          if (c === parser.q) {
+            parser.q = ''
+            parser.state = S.DOCTYPE
+          }
+          continue
+
+        case S.DOCTYPE_DTD:
+          if (c === ']') {
+            parser.doctype += c
+            parser.state = S.DOCTYPE
+          } else if (c === '<') {
+            parser.state = S.OPEN_WAKA
+            parser.startTagPosition = parser.position
+          } else if (isQuote(c)) {
+            parser.doctype += c
+            parser.state = S.DOCTYPE_DTD_QUOTED
+            parser.q = c
+          } else {
+            parser.doctype += c
+          }
+          continue
+
+        case S.DOCTYPE_DTD_QUOTED:
+          parser.doctype += c
+          if (c === parser.q) {
+            parser.state = S.DOCTYPE_DTD
+            parser.q = ''
+          }
+          continue
+
+        case S.COMMENT:
+          if (c === '-') {
+            parser.state = S.COMMENT_ENDING
+          } else {
+            parser.comment += c
+          }
+          continue
+
+        case S.COMMENT_ENDING:
+          if (c === '-') {
+            parser.state = S.COMMENT_ENDED
+            parser.comment = textopts(parser.opt, parser.comment)
+            if (parser.comment) {
+              emitNode(parser, 'oncomment', parser.comment)
+            }
+            parser.comment = ''
+          } else {
+            parser.comment += '-' + c
+            parser.state = S.COMMENT
+          }
+          continue
+
+        case S.COMMENT_ENDED:
+          if (c !== '>') {
+            strictFail(parser, 'Malformed comment')
+            // allow <!-- blah -- bloo --> in non-strict mode,
+            // which is a comment of " blah -- bloo "
+            parser.comment += '--' + c
+            parser.state = S.COMMENT
+          } else if (parser.doctype && parser.doctype !== true) {
+            parser.state = S.DOCTYPE_DTD
+          } else {
+            parser.state = S.TEXT
+          }
+          continue
+
+        case S.CDATA:
+          var starti = i - 1
+          while (c && c !== ']') {
+            c = charAt(chunk, i++)
+            if (c && parser.trackPosition) {
+              parser.position++
+              if (c === '\n') {
+                parser.line++
+                parser.column = 0
+              } else {
+                parser.column++
+              }
+            }
+          }
+          parser.cdata += chunk.substring(starti, i - 1)
+          if (c === ']') {
+            parser.state = S.CDATA_ENDING
+          }
+          continue
+
+        case S.CDATA_ENDING:
+          if (c === ']') {
+            parser.state = S.CDATA_ENDING_2
+          } else {
+            parser.cdata += ']' + c
+            parser.state = S.CDATA
+          }
+          continue
+
+        case S.CDATA_ENDING_2:
+          if (c === '>') {
+            if (parser.cdata) {
+              emitNode(parser, 'oncdata', parser.cdata)
+            }
+            emitNode(parser, 'onclosecdata')
+            parser.cdata = ''
+            parser.state = S.TEXT
+          } else if (c === ']') {
+            parser.cdata += ']'
+          } else {
+            parser.cdata += ']]' + c
+            parser.state = S.CDATA
+          }
+          continue
+
+        case S.PROC_INST:
+          if (c === '?') {
+            parser.state = S.PROC_INST_ENDING
+          } else if (isWhitespace(c)) {
+            parser.state = S.PROC_INST_BODY
+          } else {
+            parser.procInstName += c
+          }
+          continue
+
+        case S.PROC_INST_BODY:
+          if (!parser.procInstBody && isWhitespace(c)) {
+            continue
+          } else if (c === '?') {
+            parser.state = S.PROC_INST_ENDING
+          } else {
+            parser.procInstBody += c
+          }
+          continue
+
+        case S.PROC_INST_ENDING:
+          if (c === '>') {
+            const procInstEndData = {
+              name: parser.procInstName,
+              body: parser.procInstBody,
+            }
+            validateXmlDeclarationEncoding(parser, procInstEndData)
+            emitNode(parser, 'onprocessinginstruction', procInstEndData)
+            parser.procInstName = parser.procInstBody = ''
+            parser.state = S.TEXT
+          } else {
+            parser.procInstBody += '?' + c
+            parser.state = S.PROC_INST_BODY
+          }
+          continue
+
+        case S.OPEN_TAG:
+          if (isMatch(nameBody, c)) {
+            parser.tagName += c
+          } else {
+            newTag(parser)
+            if (c === '>') {
+              openTag(parser)
+            } else if (c === '/') {
+              parser.state = S.OPEN_TAG_SLASH
+            } else {
+              if (!isWhitespace(c)) {
+                strictFail(parser, 'Invalid character in tag name')
+              }
+              parser.state = S.ATTRIB
+            }
+          }
+          continue
+
+        case S.OPEN_TAG_SLASH:
+          if (c === '>') {
+            openTag(parser, true)
+            closeTag(parser)
+          } else {
+            strictFail(
+              parser,
+              'Forward-slash in opening tag not followed by >'
+            )
+            parser.state = S.ATTRIB
+          }
+          continue
+
+        case S.ATTRIB:
+          // haven't read the attribute name yet.
+          if (isWhitespace(c)) {
+            continue
+          } else if (c === '>') {
+            openTag(parser)
+          } else if (c === '/') {
+            parser.state = S.OPEN_TAG_SLASH
+          } else if (isMatch(nameStart, c)) {
+            parser.attribName = c
+            parser.attribValue = ''
+            parser.state = S.ATTRIB_NAME
+          } else {
+            strictFail(parser, 'Invalid attribute name')
+          }
+          continue
+
+        case S.ATTRIB_NAME:
+          if (c === '=') {
+            parser.state = S.ATTRIB_VALUE
+          } else if (c === '>') {
+            strictFail(parser, 'Attribute without value')
+            parser.attribValue = parser.attribName
+            attrib(parser)
+            openTag(parser)
+          } else if (isWhitespace(c)) {
+            parser.state = S.ATTRIB_NAME_SAW_WHITE
+          } else if (isMatch(nameBody, c)) {
+            parser.attribName += c
+          } else {
+            strictFail(parser, 'Invalid attribute name')
+          }
+          continue
+
+        case S.ATTRIB_NAME_SAW_WHITE:
+          if (c === '=') {
+            parser.state = S.ATTRIB_VALUE
+          } else if (isWhitespace(c)) {
+            continue
+          } else {
+            strictFail(parser, 'Attribute without value')
+            parser.tag.attributes[parser.attribName] = ''
+            parser.attribValue = ''
+            emitNode(parser, 'onattribute', {
+              name: parser.attribName,
+              value: '',
+            })
+            parser.attribName = ''
+            if (c === '>') {
+              openTag(parser)
+            } else if (isMatch(nameStart, c)) {
+              parser.attribName = c
+              parser.state = S.ATTRIB_NAME
+            } else {
+              strictFail(parser, 'Invalid attribute name')
+              parser.state = S.ATTRIB
+            }
+          }
+          continue
+
+        case S.ATTRIB_VALUE:
+          if (isWhitespace(c)) {
+            continue
+          } else if (isQuote(c)) {
+            parser.q = c
+            parser.state = S.ATTRIB_VALUE_QUOTED
+          } else {
+            if (!parser.opt.unquotedAttributeValues) {
+              error(parser, 'Unquoted attribute value')
+            }
+            parser.state = S.ATTRIB_VALUE_UNQUOTED
+            parser.attribValue = c
+          }
+          continue
+
+        case S.ATTRIB_VALUE_QUOTED:
+          if (c !== parser.q) {
+            if (c === '&') {
+              parser.state = S.ATTRIB_VALUE_ENTITY_Q
+            } else {
+              parser.attribValue += c
+            }
+            continue
+          }
+          attrib(parser)
+          parser.q = ''
+          parser.state = S.ATTRIB_VALUE_CLOSED
+          continue
+
+        case S.ATTRIB_VALUE_CLOSED:
+          if (isWhitespace(c)) {
+            parser.state = S.ATTRIB
+          } else if (c === '>') {
+            openTag(parser)
+          } else if (c === '/') {
+            parser.state = S.OPEN_TAG_SLASH
+          } else if (isMatch(nameStart, c)) {
+            strictFail(parser, 'No whitespace between attributes')
+            parser.attribName = c
+            parser.attribValue = ''
+            parser.state = S.ATTRIB_NAME
+          } else {
+            strictFail(parser, 'Invalid attribute name')
+          }
+          continue
+
+        case S.ATTRIB_VALUE_UNQUOTED:
+          if (!isAttribEnd(c)) {
+            if (c === '&') {
+              parser.state = S.ATTRIB_VALUE_ENTITY_U
+            } else {
+              parser.attribValue += c
+            }
+            continue
+          }
+          attrib(parser)
+          if (c === '>') {
+            openTag(parser)
+          } else {
+            parser.state = S.ATTRIB
+          }
+          continue
+
+        case S.CLOSE_TAG:
+          if (!parser.tagName) {
+            if (isWhitespace(c)) {
+              continue
+            } else if (notMatch(nameStart, c)) {
+              if (parser.script) {
+                parser.script += '</' + c
+                parser.state = S.SCRIPT
+              } else {
+                strictFail(parser, 'Invalid tagname in closing tag.')
+              }
+            } else {
+              parser.tagName = c
+            }
+          } else if (c === '>') {
+            closeTag(parser)
+          } else if (isMatch(nameBody, c)) {
+            parser.tagName += c
+          } else if (parser.script) {
+            parser.script += '</' + parser.tagName + c
+            parser.tagName = ''
+            parser.state = S.SCRIPT
+          } else {
+            if (!isWhitespace(c)) {
+              strictFail(parser, 'Invalid tagname in closing tag')
+            }
+            parser.state = S.CLOSE_TAG_SAW_WHITE
+          }
+          continue
+
+        case S.CLOSE_TAG_SAW_WHITE:
+          if (isWhitespace(c)) {
+            continue
+          }
+          if (c === '>') {
+            closeTag(parser)
+          } else {
+            strictFail(parser, 'Invalid characters in closing tag')
+          }
+          continue
+
+        case S.TEXT_ENTITY:
+        case S.ATTRIB_VALUE_ENTITY_Q:
+        case S.ATTRIB_VALUE_ENTITY_U:
+          var returnState
+          var buffer
+          switch (parser.state) {
+            case S.TEXT_ENTITY:
+              returnState = S.TEXT
+              buffer = 'textNode'
+              break
+
+            case S.ATTRIB_VALUE_ENTITY_Q:
+              returnState = S.ATTRIB_VALUE_QUOTED
+              buffer = 'attribValue'
+              break
+
+            case S.ATTRIB_VALUE_ENTITY_U:
+              returnState = S.ATTRIB_VALUE_UNQUOTED
+              buffer = 'attribValue'
+              break
+          }
+
+          if (c === ';') {
+            var parsedEntity = parseEntity(parser)
+            if (
+              parser.opt.unparsedEntities &&
+              !Object.values(sax.XML_ENTITIES).includes(parsedEntity)
+            ) {
+              if ((parser.entityCount += 1) > parser.opt.maxEntityCount) {
+                error(
+                  parser,
+                  'Parsed entity count exceeds max entity count'
+                )
+              }
+
+              if ((parser.entityDepth += 1) > parser.opt.maxEntityDepth) {
+                error(
+                  parser,
+                  'Parsed entity depth exceeds max entity depth'
+                )
+              }
+
+              parser.entity = ''
+              parser.state = returnState
+              parser.write(parsedEntity)
+              parser.entityDepth -= 1
+            } else {
+              parser[buffer] += parsedEntity
+              parser.entity = ''
+              parser.state = returnState
+            }
+          } else if (
+            isMatch(parser.entity.length ? entityBody : entityStart, c)
+          ) {
+            parser.entity += c
+          } else {
+            strictFail(parser, 'Invalid character in entity name')
+            parser[buffer] += '&' + parser.entity + c
+            parser.entity = ''
+            parser.state = returnState
+          }
+
+          continue
+
+        default: /* istanbul ignore next */ {
+          throw new Error(parser, 'Unknown state: ' + parser.state)
+        }
+      }
+    } // while
+
+    if (parser.position >= parser.bufferCheckPosition) {
+      checkBufferLength(parser)
+    }
+    return parser
+  }
+
+  /*! http://mths.be/fromcodepoint v0.1.0 by @mathias */
+  /* istanbul ignore next */
+  if (!String.fromCodePoint) {
+    ;(function () {
+      var stringFromCharCode = String.fromCharCode
+      var floor = Math.floor
+      var fromCodePoint = function () {
+        var MAX_SIZE = 0x4000
+        var codeUnits = []
+        var highSurrogate
+        var lowSurrogate
+        var index = -1
+        var length = arguments.length
+        if (!length) {
+          return ''
+        }
+        var result = ''
+        while (++index < length) {
+          var codePoint = Number(arguments[index])
+          if (
+            !isFinite(codePoint) || // `NaN`, `+Infinity`, or `-Infinity`
+            codePoint < 0 || // not a valid Unicode code point
+            codePoint > 0x10ffff || // not a valid Unicode code point
+            floor(codePoint) !== codePoint // not an integer
+          ) {
+            throw RangeError('Invalid code point: ' + codePoint)
+          }
+          if (codePoint <= 0xffff) {
+            // BMP code point
+            codeUnits.push(codePoint)
+          } else {
+            // Astral code point; split in surrogate halves
+            // http://mathiasbynens.be/notes/javascript-encoding#surrogate-formulae
+            codePoint -= 0x10000
+            highSurrogate = (codePoint >> 10) + 0xd800
+            lowSurrogate = (codePoint % 0x400) + 0xdc00
+            codeUnits.push(highSurrogate, lowSurrogate)
+          }
+          if (index + 1 === length || codeUnits.length > MAX_SIZE) {
+            result += stringFromCharCode.apply(null, codeUnits)
+            codeUnits.length = 0
+          }
+        }
+        return result
+      }
+      /* istanbul ignore next */
+      if (Object.defineProperty) {
+        Object.defineProperty(String, 'fromCodePoint', {
+          value: fromCodePoint,
+          configurable: true,
+          writable: true,
+        })
+      } else {
+        String.fromCodePoint = fromCodePoint
+      }
+    })()
+  }
+})(typeof exports === 'undefined' ? (this.sax = {}) : exports)
+
+</script>
+<script>
+const el=id=>document.getElementById(id),[headers,...raw]=JSON.parse(el('source').textContent)
+const numeric=v=>Number(v.replaceAll(',',''))
+const columns=[0,8,12,13,2,5,10,4,1,6,7,3,9],labels=['Company Name','Sub-Industry','Sales Person','Commit','Product','Stage','Proposal Date','Deal Age (days)','Proposal Value · FY','Conversion Probability','Expected Closure','Update','Salesperson adj. ₹','Stage adj. ₹']
+const month=['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec','Jan','Feb','Mar']
+const priced=r=>r[8]!=null&&String(r[8]).trim()!==''
+function show(r,c){if([8,12,13].includes(c)&&!priced(r))return c===8?'Unpriced':'—';if(c===12||c===13){let n=weightedValue([r],c===13);return n==null?'Set rate':money(n)}let v=r[c]||'';if(!v)return '';if(c===8)return money(numeric(v));if(c===9)return Number((Number(v)*100).toFixed(8))+'%';if(c===6){let [m,d,y]=v.split('/');return d.padStart(2,'0')+'-'+m.padStart(2,'0')+'-'+(y.length===2?'20'+y:y)}return v}
+function add(parent,tag,text){let n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+let key=-1,dir=1,current=null,filters={}
+function check(ok,msg){if(!ok)throw Error(msg)}
+const norm=x=>String(x??'').trim().replace(/\s+/g,' ').toLowerCase()
+const id=r=>JSON.stringify([norm(r[0]),norm(r[4])])
+const money=n=>n.toLocaleString('en-US',{maximumFractionDigits:2})
+const total=d=>d.rows.filter(priced).reduce((a,r)=>a+Math.round(numeric(r[8])*100),0)/100
+async function archive(file){
+ check(/\.xlsx$/i.test(file.name)&&file.size<=15000000,'Choose an .xlsx workbook up to 15 MB.')
+ const buf=await file.arrayBuffer(),view=new DataView(buf),u=i=>view.getUint16(i,true),l=i=>view.getUint32(i,true),dec=new TextDecoder(),parts=new Map()
+ let end=buf.byteLength-22
+ while(end>=0&&l(end)!==0x06054b50)end--
+ check(end>=0,'Invalid or encrypted workbook. Save an unencrypted .xlsx file.')
+ let off=l(end+16),budget=32000000
+ for(let i=0;i<u(end+10);i++){
+ check(l(off)===0x02014b50,'Invalid Excel archive.')
+ const name=dec.decode(new Uint8Array(buf,off+46,u(off+28)))
+ parts.set(name,[l(off+42),l(off+20),l(off+24),u(off+10)])
+ off+=46+u(off+28)+u(off+30)+u(off+32)
+ }
+ return async path=>{
+ if(path==='xl/sharedStrings.xml'&&!parts.has(path))return ''
+ check(parts.has(path),'Missing Excel data. Check the workbook format.')
+ const [p,size,len,method]=parts.get(path)
+ check((budget-=len)>=0&&[0,8].includes(method),'Workbook is too large or uses unsupported compression.')
+ const data=new Uint8Array(buf,p+30+u(p+26)+u(p+28),size)
+ if(!method)return dec.decode(data)
+ const stream=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader()
+ const out=new Uint8Array(len);let pos=0
+ while(true){let {done,value}=await stream.read();if(done)break;out.set(value,pos);pos+=value.length}
+ check(pos===len,'Incomplete workbook.');return dec.decode(out)
+ }}
+function xml(text,start,end=()=>{},chars=()=>{}){
+ if(!text)return
+ check(!/<!DOCTYPE/i.test(text),'Unsupported XML.')
+ const p=sax.parser(true);p.onopentag=t=>start(t.name.split(':').pop(),t.attributes);p.onclosetag=n=>end(n.split(':').pop());p.ontext=p.oncdata=chars;p.write(text).close()
+}
+function dateValue(v,base){
+ let d
+ if(/^\d+$/.test(v))d=new Date((Number(v)-(base?24107:25569))*86400000)
+ else{
+ let match=v.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})$/),iso=v.match(/^(\d{4})-(\d\d)-(\d\d)(?:T00:00:00(?:\.0+)?Z?)?$/)
+ if(!match&&!iso)return ''
+ let [y,m,day]=(match?[match[3],match[2],match[1]]:iso.slice(1)).map(Number)
+ d=new Date(Date.UTC(y,m-1,day));if(d.getUTCMonth()+1!==m||d.getUTCDate()!==day)return ''
+ }
+ return d.getUTCFullYear()>=1900&&d.getUTCFullYear()<=9999?[d.getUTCMonth()+1,d.getUTCDate(),d.getUTCFullYear()].join('/'):''
+}
+async function readExcel(file){
+ let read=await archive(file),rid,path,base=false,shared=[],strings=[],active=false,inText=false
+ xml(await read('xl/workbook.xml'),(n,a)=>{if(n==='sheet'&&!rid)rid=a['r:id'];if(n==='workbookPr')base=['1','true'].includes(a.date1904)})
+ xml(await read('xl/_rels/workbook.xml.rels'),(n,a)=>{if(a.Id===rid)path=a.Target.startsWith('/')?a.Target.slice(1):'xl/'+a.Target})
+ xml(await read('xl/sharedStrings.xml'),n=>{if(n==='si'){active=true;strings=[]}if(n==='t')inText=true},n=>{if(n==='si'){shared.push(strings.join(''));active=false}if(n==='t')inText=false},v=>{if(active&&inText)strings.push(v)})
+ let lines=[],row,cell,field,issues=[],warnings=[]
+ xml(await read(path),(n,a)=>{
+ if(n==='row'){row={i:Number(a.r),v:Array(12).fill(''),f:{}}}
+ if(n==='c')cell={c:a.r.replace(/\d/g,''),type:a.t,v:'',f:''}
+ if(cell&&['t','v','f'].includes(n))field=n
+ },n=>{
+ if(n===field)field=''
+ if(n==='c'){
+ let j=cell.c.charCodeAt(0)-65,v=cell.type==='s'?shared[+cell.v]:cell.v
+ if(cell.type==='e')issues.push('Row '+row.i+' · Excel error in '+cell.c)
+ if(cell.c.length===1&&j<12){row.v[j]=v??'';if(cell.f)row.f[j]=cell.f}
+ else if(v)issues.push('Row '+row.i+' · Unexpected data after column L')
+ cell=null
+ }
+ if(n==='row'&&(row.v.some(v=>v.trim())||Object.keys(row.f).length))lines.push(row)
+ },v=>{if(cell&&field)cell[field==='f'?'f':'v']+=v})
+ check(lines.length>1,'The first worksheet is empty or has no opportunities.')
+ const h=lines.shift()
+ headers.forEach((name,j)=>{if(norm(h.v[j])!==norm(name))issues.push('Column '+String.fromCharCode(65+j)+' · Expected '+name)})
+ if(issues.length)throw Error(issues.join('\n'))
+ const rows=[],seen=new Map(),foot=[],indices=[]
+ for(let {i,v:r,f} of lines){
+ const warn=m=>warnings.push('Row '+i+' · '+m),err=m=>issues.push('Row '+i+' · '+m)
+ if(foot.length&&!r[0].trim()&&/^\d+% of the total$/.test(norm(r[7]))&&!r.some((v,j)=>j!==7&&j!==8&&v.trim()))continue
+ if(!r[0].trim()&&norm(r[7])==='total'){if(r.some((v,j)=>j!==7&&j!==8&&v.trim()))err('Unexpected data in total row');foot.push({i,r,f});continue}
+ if(foot.length)err('Opportunity below the total')
+ for(let j=0;j<11;j++)r[j]=r[j].trim()
+ headers.forEach((name,j)=>{if(j===8&&!r[j]&&!f[j])warn(r[0]+' · Proposal value missing. Excluded from financial calculations.');else if(!r[j].trim()&&j!==8)([1,6,7,11].includes(j)?warn:err)('Missing '+name);if(f[j]&&!r[j])err('Recalculate and save formula in '+name)})
+ if(seen.has(id(r)))err('Duplicate company and product with row '+seen.get(id(r)))
+ seen.set(id(r),i)
+ r[3]=r[3].toUpperCase();if(!['Y','N'].includes(r[3]))err('Commit must be Y or N')
+ if(r[6]&&!(r[6]=dateValue(r[6],base)))err('Invalid proposal date. Use an Excel date or dd-mm-yyyy.')
+ if(r[7]&&!/^\d+$/.test(r[7]))err('Deal age must be a non-negative whole number')
+ if(r[8]&&(!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.\d{1,2})?$/.test(r[8])||!Number.isSafeInteger(Math.round(numeric(r[8])*100))))err('Invalid proposal value')
+ const pc=r[9].endsWith('%'),p=parseFloat(r[9])/(pc?100:1)
+ if(!/^(?:\d+\.?\d*|\.\d+)%?$/.test(r[9])||!(p>=0&&p<=1))err('Probability must be 0 to 1 or 0% to 100%')
+ r[9]=String(p)
+ const m=month.find(m=>norm(m)===norm(r[10]));if(!m)err('Use a three-letter closure month such as Jan');else r[10]=m
+ rows.push(r);indices.push(i)
+ }
+ if(!rows.length)issues.push('No opportunity rows found')
+ let result={rows,name:file.name,at:new Date().toISOString()},sum=total(result)
+ if(!Number.isSafeInteger(Math.round(sum*100)))issues.push('Check proposal amounts')
+ if(foot.length!==1)issues.push('Keep the Total row in H and I.')
+ else foot.forEach(({i,r,f},j)=>{
+ let formula=(f[8]||'').toUpperCase().replace(/[$\s]/g,''),expected=sum
+ if(formula){let range=formula.match(/^SUM\(I(\d+):I(\d+)\)$/)
+ if(!(range&&+range[1]>h.i&&+range[1]<=indices[0]&&+range[2]>=indices.at(-1)&&+range[2]<i))issues.push('Row '+i+' · Check the template formula and range')}
+ if((!formula||r[8])&&(!r[8]||!(Math.abs(numeric(r[8])-expected)<.00501)))issues.push('Row '+i+' · '+r[7]+' does not match the proposals. Recalculate and save the workbook.')
+ })
+ check(!issues.length,issues.slice(0,80).join('\n'))
+ return {result,warnings}
+}
+const storageKey='C1-FY27-'+location.pathname
+let latest={name:'Original workbook',rows:raw.slice(0,-1)},prior=null,rows,max,old,live,removed,mode='All',pending=null,session=false
+try{let saved=JSON.parse(localStorage.getItem(storageKey));if(saved?.latest?.rows?.length&&saved?.prior?.rows?.length){latest=saved.latest;prior=saved.prior}}catch{session=true}
+function delta(n,unit=''){return Math.abs(n)<1e-8?'→ 0':(n>0?'↑ +':'↓ −')+money(Math.abs(n))+unit}
+function badge(parent,n,unit=''){let t=add(parent,'span',delta(n,unit));t.className='diff '+(n>0?'up':n<0?'down':'same');return t}
+const clean=(r,c)=>[7,8,9].includes(c)&&r[c]!==''?numeric(r[c]):c===6&&r[c]?Date.parse(r[c]):[0,4].includes(c)?norm(r[c]):(r[c]||'').replace(/\r\n/g,'\n').trim()
+function changes(r,b){return headers.map((_,c)=>c).filter(c=>clean(r,c)!==clean(b,c))}
+function status(r){
+ if(!prior)return ''
+ if(!live.has(id(r)))return 'Removed'
+ let b=old.get(id(r));if(!b)return 'New'
+ if(priced(r)!==priced(b))return 'Pricing changed'
+ if(!priced(r))return changes(r,b).length?'Other changes':'Unchanged'
+ let n=numeric(r[8])-numeric(b[8])
+ return n>0?'Up':n<0?'Down':changes(r,b).length?'Other changes':'Unchanged'
+}
+function detail(r){
+ const box=el('history');box.replaceChildren();box.hidden=!prior
+ if(!prior)return
+ let b=old.get(id(r)),s=status(r)
+ add(box,'small',s==='Removed'?'Removed · previous record only':s==='New'?'New · no previous match':s==='Unchanged'?'Unchanged':'Previous → current')
+ if(s==='Removed'||!b)return
+ for(let c of changes(r,b)){
+ let line=add(box,'div','');add(line,'strong',(labels[c]||'Update')+'  ')
+ if([7,8,9].includes(c)&&b[c]&&r[c])badge(line,(numeric(r[c])-numeric(b[c]))*(c===9?100:1),c===9?' pp':c===7?' days':'')
+ if(c===11)add(line,'p','Previous update\n'+(b[c]||'—'))
+ else add(line,'span','  '+(show(b,c)||'—')+' → '+(show(r,c)||'—'))
+ }}
+const observedRates=new Map([['scope',30],['proposal sent',50],['loe sent',70],['loe negotiation',80]])
+let stageRates=new Map(observedRates)
+try{const stored=localStorage.getItem(storageKey+'-stage-v1');if(stored)stageRates=new Map(JSON.parse(stored))}catch{}
+function stagePct(r){return stageRates.get(norm(r[5]))}
+function stageLabel(){return rows.every(r=>stagePct(r)===observedRates.get(norm(r[5])))?'estimate':'custom rates'}
+function weightedValue(list,stage){
+ list=list.filter(priced)
+ if(stage&&list.some(r=>stagePct(r)==null))return null
+ return Math.round(list.reduce((s,r)=>s+Math.round(numeric(r[8])*100)*(stage?stagePct(r)/100:Number(r[9])),0))/100
+}
+function renderAdjusted(){
+ for(let kind of ['confidence','stageAmount']){
+ let stage=kind==='stageAmount',t=el(kind),amount=weightedValue(rows,stage)
+ t.textContent=amount==null?'Set rates':'₹'+money(amount)
+ let oldValue=prior?weightedValue(prior.rows,stage):null
+ if(oldValue!=null&&amount!=null&&!pricingBreak())badge(t,amount-oldValue)
+ }
+ el('stageName').textContent='HubSpot stage · '+stageLabel()
+}
+let edits=[]
+function rateForm(reset=false){
+ let box=el('rateInputs');box.replaceChildren();edits=[]
+ let names=new Map([...observedRates.keys()].map((k,i)=>[k,['Scope','Proposal Sent','LoE Sent','LoE Negotiation'][i]]))
+ for(let r of rows)names.set(norm(r[5]),r[5])
+ for(let [k,v] of names){
+ let line=add(box,'label',v),input=add(line,'input','');input.type='number';input.min=0;input.max=100;input.step='any';input.required=true;input.value=(reset?observedRates:stageRates).get(k)??'';input.placeholder='Enter %';add(line,'span','%');edits.push([k,input])}
+ el('rateError').textContent=''
+}
+el('rates').onclick=()=>{rateForm();el('rateDialog').showModal()}
+el('defaults').onclick=()=>rateForm(true)
+el('dismissRates').onclick=()=>el('rateDialog').close()
+el('saveRates').onclick=()=>{
+ let updated=new Map(stageRates)
+ for(let [k,input] of edits){let n=Number(input.value)
+ if(String(input.value).trim()===''||!Number.isFinite(n)||n<0||n>100){el('rateError').textContent='Enter a percentage from 0 to 100 for every stage.';input.focus();return}
+ updated.set(k,n)}
+ stageRates=updated
+ try{localStorage.setItem(storageKey+'-stage-v1',JSON.stringify([...stageRates]))}catch{el('rates').textContent='Stage rates · session only'}
+ el('rateDialog').close();renderAdjusted();draw()
+}
+
+function pricingBreak(){return prior&&[...rows,...prior.rows].some(r=>!priced(r)&&(!live.has(id(r))||!old.has(id(r))||priced(live.get(id(r)))||priced(old.get(id(r)))))}
+function activate(){
+ rows=latest.rows;old=new Map((prior?.rows||[]).map(r=>[id(r),r]));live=new Map(rows.map(r=>[id(r),r]));removed=[...old.values()].filter(r=>!live.has(id(r)))
+ max=rows.reduce((n,r)=>Math.max(n,numeric(r[8])),1);mode='All';key=-1;el('query').value=''
+ const stamp=d=>d.name+(d.at?' · '+new Date(d.at).toLocaleString():'')
+ el('stamp').textContent=stamp(latest)+(prior?'   /   Previous · '+stamp(prior):'')+(session?'   /   Session only':'')
+ el('stamp').title=el('stamp').textContent;el('modes').replaceChildren();el('modes').hidden=!prior
+ for(let [k,ratio] of [['sum',1]]){
+ let t=el(k);t.textContent=money(total(latest)*ratio)
+ t.title='';if(prior&&!pricingBreak()){badge(t,(total(latest)-total(prior))*ratio);t.title='Previous · '+money(total(prior)*ratio)}}
+ if(prior)for(let m of ['All','Up','Down','Other changes','Unchanged','New','Removed','Pricing changed']){
+ let count=m==='All'?rows.length:m==='Removed'?removed.length:rows.filter(r=>status(r)===m).length
+ if(m==='Pricing changed'&&!count)continue
+ let btn=add(el('modes'),'button',({All:'Current',Up:'↑ Value',Down:'↓ Value','Other changes':'Other changes',Unchanged:'→ Unchanged'}[m]||m)+'  '+count)
+ btn.dataset.mode=m;btn.onclick=()=>{mode=m;el('query').value='';facets();draw()}}
+ let missing=rows.filter(r=>!priced(r))
+ let notice=el('missing')
+ notice.hidden=!missing.length&&!pricingBreak()
+ notice.textContent=(missing.length?'Values cover '+(rows.length-missing.length)+' of '+rows.length+' opportunities. Unpriced ('+missing.length+'): '+missing.map(r=>r[0]).join(', ')+'. ':'')+(pricingBreak()?'Pricing availability changed. Total movements are hidden to avoid a misleading comparison.':'')
+ renderAdjusted();facets();draw()
+}
+function openPanel(title,txt,allow=false){
+ el('msg').textContent=title;el('issues').textContent=txt;el('apply').hidden=!allow;el('cancel').textContent=allow?'Cancel':'Close'
+ if(!el('panel').open)el('panel').showModal()
+}
+el('pick').onclick=()=>el('upload').click()
+el('upload').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';pending=null;el('pick').disabled=true;el('pick').textContent='Checking…'
+ try{
+ const {result,warnings}=await readExcel(f);pending=result
+ const before=new Set(rows.map(id)),after=new Set(result.rows.map(id))
+ let added=result.rows.filter(r=>!before.has(id(r))),gone=rows.filter(r=>!after.has(id(r)))
+ openPanel('Review Excel upload',[f.name,result.rows.length+' opportunities · '+money(total(result))+' total · '+result.rows.filter(priced).length+' priced','Compare with '+latest.name,'Match by company and product. Renames appear as removed and new.',...added.map(r=>'+ New   '+r[0]+' / '+r[4]),...gone.map(r=>'− Removed   '+r[0]+' / '+r[4]),warnings.length?'\nReview these blanks before applying. They will stay blank.':'\nValidation passed.',...warnings].join('\n'),true)
+ }catch(e){openPanel('Upload blocked','Current data unchanged.\n\n'+e.message)}
+ finally{el('pick').disabled=false;el('pick').textContent='Upload Excel'}
+}
+el('apply').onclick=()=>{
+ if(!pending)return
+ resetSim();prior=latest;latest=pending;pending=null;el('panel').close()
+ try{localStorage.setItem(storageKey,JSON.stringify({latest,prior}));session=false}catch{session=true}
+ activate();if(session)openPanel('Session only','The browser could not save this comparison. It is available until the page closes or reloads.')
+}
+el('cancel').onclick=()=>{pending=null;el('panel').close()}
+el('guide').onclick=()=>openPanel('Excel uploads and movement','Use the original .xlsx template with the same 12 headers on the first worksheet. Keep the Total row. Recalculate formulas before saving.\n\nEach approved upload replaces the current view. The previous view becomes the comparison. Only the two latest snapshots are kept in this browser for this file, if storage is available. Clearing browser data or moving the HTML can reset history.\n\nMatch = company + product, ignoring case and repeated spaces. Duplicate pairs are blocked. Renames appear as removed and new.\n\n↑ and ↓ show absolute changes in proposal value. Other changes means the value stayed flat and another field changed. Unchanged means all fields match. Select a row to see previous and current fields. Probability differences use percentage points (pp).\n\nCurrent excludes removed rows. Removed shows previous records only. Totals always cover the current workbook. Pricing changed means a value was added or became blank. Unpriced deals stay visible and are excluded from financial calculations. Movement tabs reset search and filters.')
+
+function facets(){el('facets').replaceChildren();filters={}
+for(let c of [2,5,10,4]){let group=add(el('facets'),'fieldset','');add(group,'legend',labels[c]);filters[c]=new Set()
+let options=[...new Set((mode==='Removed'?removed:rows).map(r=>r[c]))];if(c===10)options.sort((a,b)=>month.indexOf(a)-month.indexOf(b))
+for(let v of options){let lab=add(group,'label',''),box=add(lab,'input','');box.type='checkbox';add(lab,'span',v);box.onchange=()=>{if(box.checked)filters[c].add(v);else filters[c].delete(v);draw()}}}
+}
+const buttons=columns.map(c=>{let th=add(el('head'),'th','');th.title=headers[c]||labels[c];let btn=add(th,'button',labels[c]);btn.onclick=()=>{dir=key===c?-dir:1;key=c;draw()};return btn})
+function select(r){current=r;el('record').hidden=!r;for(let tr of el('body').children)tr.setAttribute('aria-selected',String(tr.item===r));if(!r)return
+detail(r);el('company').textContent=r[0];el('update').textContent=r[11]||'';el('fields').replaceChildren()
+for(let c of columns.slice(1)){let d=add(el('fields'),'div','');add(d,'dt',labels[c]&&c>=12?labels[c]+(c===13&&stagePct(r)!=null?' · '+stagePct(r)+'%':''):headers[c]);add(d,'dd',show(r,c))}el('record').scrollTop=0}
+function compare(a,b){if(key>=12&&(!priced(a)||!priced(b)))return Number(priced(b))-Number(priced(a));if(key>=12)return dir*((weightedValue([a],key===13)??-1)-(weightedValue([b],key===13)??-1));let x=a[key],y=b[key];if(!x||!y)return Number(!x)-Number(!y);if(key===10)return dir*(month.indexOf(x)-month.indexOf(y));if(key===6)return dir*(Date.parse(x)-Date.parse(y));if([7,8,9].includes(key))return dir*(numeric(x)-numeric(y));return dir*x.localeCompare(y)}
+function draw(){
+let q=el('query').value.toLowerCase().trim(),list=(mode==='Removed'?removed:rows).filter(r=>(mode==='All'||status(r)===mode)&&Object.entries(filters).every(([i,f])=>!f.size||f.has(r[i]))&&(!q||[...r,...columns.map(c=>show(r,c))].join(' ').toLowerCase().includes(q)))
+if(key!==-1)list.sort(compare)
+for(let b of el('modes').children)b.setAttribute('aria-pressed',String(mode===b.dataset.mode));buttons.forEach((b,i)=>b.textContent=labels[columns[i]]+(key===columns[i]?(dir===1?' ↑':' ↓'):''))
+el('body').replaceChildren();el('empty').hidden=!!list.length
+for(let r of list){let tr=add(el('body'),'tr','');tr.item=r;tr.tabIndex=0;tr.onclick=()=>select(r);tr.onkeydown=e=>{if(e.key==='Enter')select(r)}
+for(let c of columns){let cell=add(tr,'td',show(r,c));cell.title=show(r,c);if([7,8,9,12,13].includes(c))cell.className='num';if(c===13)cell.title=r[5]+' · '+(stagePct(r)==null?'Set rate':stagePct(r)+'%');if(c===8){cell.className=priced(r)?'num amount':'num down';cell.style.setProperty('--fraction',Math.min(1,numeric(r[c])/max));cell.textContent='';add(cell,'span',show(r,c))
+if(prior){let b=old.get(id(r)),m=status(r)
+if(m==='Pricing changed')add(cell,'span',priced(r)?'Now priced':'Value missing').className='diff'
+else if(!b||m==='Removed'||m==='Other changes')add(cell,'span',m==='Other changes'?'→ Edited':m).className='diff'
+else if(priced(r))badge(cell,numeric(r[c])-numeric(b[c]))
+cell.title=m+(b?' · Previous value '+show(b,8):'')
+}}}}
+el('grid').scrollTop=0;select(list[0])}
+el('query').oninput=draw;el('clear').onclick=()=>{document.querySelectorAll('input[type=checkbox]').forEach(b=>b.checked=false);Object.values(filters).forEach(f=>f.clear());el('query').value='';draw()}
+el('order').onclick=()=>{key=-1;draw()};el('expand').onclick=()=>{el('expand').textContent=el('record').classList.toggle('big')?'Collapse':'Expand'}
+el('close').onclick=()=>select(null);el('toggle').onclick=()=>el('side').classList.toggle('open');el('hide').onclick=()=>el('side').classList.remove('open');activate()
+const outcomes=new Map(),cents=r=>Math.round(numeric(r[8])*100),rupees=n=>money(Math.round(n)/100)
+let chosenOnly=false,simBase
+function resetSim(){
+ outcomes.clear();chosenOnly=false;el('finddeal').value='';el('goal').value='';el('secured').value='0';el('independent').checked=false;el('launch').textContent='What-if simulation'
+}
+function targetInput(k){
+ const x=el(k).value.trim()
+ if(!/^(?:\d+|\d{1,3}(?:,\d{3})+|\d{1,2}(?:,\d{2})*,\d{3})(?:\.\d{1,2})?$/.test(x))return NaN
+ let n=Math.round(numeric(x)*100);return Number.isSafeInteger(n)?n:NaN
+}
+function summary(list){
+ const nAll=list.length;list=list.filter(priced)
+ return {n:nAll,g:list.reduce((a,r)=>a+cents(r),0),w:Math.round(list.reduce((a,r)=>a+cents(r)*Number(r[9]),0))}
+}
+function gcd(a,b){while(b){let t=a%b;a=b;b=t}return a}
+function chance(list,need){
+ list=list.filter(priced)
+ if(need<=0)return 1
+ let possible=0,step=0,vary=[]
+ for(let r of list){
+ let v=cents(r),p=Number(r[9]);if(!v||!p)continue
+ if(p===1){need-=v;continue}
+ possible+=v;step=gcd(step,v);vary.push([v,p])}
+ if(need<=0)return 1
+ if(possible<need)return 0
+ let goal=Math.ceil(need/step)
+ if(goal>500000||goal*vary.length>9000000)return null
+ const dp=new Float64Array(goal+1);dp[0]=1;let high=0
+ for(let [v,p] of vary){v/=step
+ for(let i=Math.min(high,goal-1);i>=0;i--){let win=dp[i]*p;dp[i]-=win;dp[Math.min(i+v,goal)]+=win}
+ high+=v}
+ return Math.min(1,dp[goal])
+}
+function pairedTrials(need){
+ let seed=53,a=0,b=0,n=Math.max(1000,Math.min(50000,Math.floor(10000000/rows.length)))
+ const vals=rows.filter(priced).map(r=>[cents(r),Number(r[9]),!outcomes.has(r)])
+ for(let i=0;i<n;i++){
+ let x=0,y=0
+ for(let [v,p,keep] of vals){
+ seed=(Math.imul(1664525,seed)+1013904223)>>>0
+ if(seed/4294967296<p){x+=v;if(keep)y+=v}}
+ if(x>=need)a++;if(y>=need)b++}
+ return [a/n,b/n,n]
+}
+function outlook(){
+ let retained=rows.filter(r=>!outcomes.has(r)),a=summary(rows),b=summary(retained),goal=targetInput('goal'),book=targetInput('secured'),valid=goal>0&&book>=0,need=goal-book
+ const metric=el('metrics');metric.replaceChildren()
+ function line(...values){let d=add(metric,'div','');d.className='metric';for(let x of values)add(d,'span',x);return d}
+ function pair(label,x,y,fmt=rupees,unit=''){
+ let diff=y-x,sign=diff<0?'−':diff>0?'+':''
+ let d=line(label,fmt(x),fmt(y),sign+(unit?money(Math.abs(diff))+unit:fmt(Math.abs(diff))))
+ if(diff)d.children[3].className=diff<0?'down':'up'
+ }
+ line('FY27 · ₹','Original','Revised','Change')
+ pair('Opportunities',a.n,b.n,String)
+ pair('Gross pipeline',a.g,b.g)
+ pair('Salesperson adj.',a.w,b.w)
+ let left=weightedValue(rows,true),right=weightedValue(retained,true)
+ if(left==null||right==null)line('Stage adj.','Set rates','—','—')
+ else pair('Stage adj. · '+stageLabel(),Math.round(left*100),Math.round(right*100))
+ el('hint').textContent=valid?(need>0?'Remaining target ₹'+rupees(need):'Target already met from secured revenue.'):'Enter a positive FY27 target and a non-negative secured amount. Exclude deals already in the pipeline from secured revenue.'
+ if(valid&&need>0)pair('Coverage',a.g/need,b.g/need,v=>v.toFixed(2)+'×')
+ else line('Coverage',valid?'Met':'—',valid?'Met':'—','—')
+ if(valid)pair('Salesperson basis · gap vs target',a.w-need,b.w-need)
+ else line('Salesperson basis · gap vs target','—','—','—')
+ let msg='Expected revenue uses the workbook probabilities. Coverage is gross pipeline divided by the remaining target.'
+ let x=null,y=null
+ if(valid){
+ if(need<=0)x=y=1
+ else if(el('independent').checked){
+ x=chance(rows,need);y=chance(retained,need)
+ if(x===null||y===null){let trials;[x,y,trials]=pairedTrials(need);msg='Model estimate from '+money(trials)+' paired trials with independent wins. Results include sampling error.'}
+ else msg='Calculated from independent win probabilities and full proposal values. This is a scenario estimate.'}
+ else{if(a.g<need)x=0;if(b.g<need)y=0;if(y===0)msg='The remaining target exceeds the revised gross pipeline.'}
+ }
+ const pct=p=>p===null?'—':p>0&&p<.0001?'<0.01%':p<1&&p>.9999?'>99.99%':money(100*p)+'%'
+ let d=x===null||y===null?'—':(y<x?'−':'')+money(Math.abs(y-x)*100)+' pp'
+ line('Target likelihood',pct(x),pct(y),d)
+ el('method').textContent=(rows.some(r=>!priced(r))?'Counts include unpriced deals. Amounts, coverage and likelihood use only priced deals. ':'')+msg
+ let mix=el('mix');mix.replaceChildren()
+ ;[['Retained',b],['Lost',summary(rows.filter(r=>outcomes.get(r)==='Lost'))],['Deferred',summary(rows.filter(r=>outcomes.get(r)==='Deferred'))]].forEach(([name,z],i)=>{
+ el('strip').children[i].style.width=(a.g?100*z.g/a.g:0)+'%'
+ add(mix,'span',name+' ('+z.n+') ₹'+rupees(z.g))})
+ el('launch').textContent='What-if simulation'+(outcomes.size?' · '+outcomes.size:'')
+}
+function pickList(){
+ const list=el('deals'),q=norm(el('finddeal').value);list.replaceChildren()
+ el('only').setAttribute('aria-pressed',String(chosenOnly))
+ for(let r of rows){
+ if((chosenOnly&&!outcomes.has(r))||!norm([r[0],r[4],r[2]].join(' ')).includes(q))continue
+ let item=add(list,'div','');item.className='pick'
+ let info=add(item,'div',r[0]);add(info,'small',[r[4],r[2],r[10]].join(' · '))
+ let amount=add(item,'b',(priced(r)?'₹':'')+show(r,8));add(amount,'small',show(r,9))
+ let sel=add(item,'select','');sel.setAttribute('aria-label',r[0]+' '+r[4]+' outcome')
+ for(let name of ['Keep','Lost','Deferred'])add(sel,'option',name).value=name
+ sel.value=outcomes.get(r)||'Keep';item.dataset.state=sel.value
+ sel.onchange=()=>{if(sel.value==='Keep')outcomes.delete(r);else outcomes.set(r,sel.value);item.dataset.state=sel.value;outlook();if(chosenOnly&&sel.value==='Keep')pickList()}
+ }
+ if(!list.children.length)add(list,'p',chosenOnly?'No selected opportunities match.':'No matches.')
+}
+el('launch').onclick=()=>{if(simBase!==latest){resetSim();simBase=latest}pickList();outlook();el('sim').showModal()}
+el('done').onclick=()=>el('sim').close()
+el('undo').onclick=()=>{outcomes.clear();chosenOnly=false;el('finddeal').value='';pickList();outlook()}
+el('goal').oninput=el('secured').oninput=el('independent').onchange=outlook
+
+el('only').onclick=()=>{chosenOnly=!chosenOnly;pickList()}
+el('finddeal').oninput=pickList
+</script></body></html>
